@@ -28,7 +28,7 @@ Disusun oleh ketua kelompok (Rinditya Putri Maulana) dari sumber berikut:
 - **[R]** Menyelenggarakan rapat; menguji AI Advisor dengan akun mahasiswa.
 
 ### Saniya Atmariani Setyowati — 2303045030 · Database
-- **[I]** Struktur basis data PocketBase/SQLite, relasi antarkoleksi, serta data awal roadmap dan pengaturan akademik.
+- **[I]** Struktur basis data PocketBase/SQLite (13 koleksi), relasi antarkoleksi, serta data awal roadmap dan pengaturan akademik.
 - **[S]** Konseptualisasi, metodologi, investigasi (pencarian, penyaringan, dan charting data), analisis formal, penulisan draf.
 - **[R]** Menunjukkan data koleksi `_integratedAiMessages` dan hook aturan kata sandi (`campus-password-rule.pb.js`).
 
