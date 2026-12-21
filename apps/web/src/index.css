@@ -1,0 +1,17 @@
+@import './styles/00-tailwind-dan-variabel.css';
+@import './styles/01-dasar.css';
+@import './styles/02-modal-konfirmasi.css';
+@import './styles/03-masuk-daftar-dan-kerangka.css';
+@import './styles/04-dashboard-mahasiswa.css';
+@import './styles/05-dashboard-dosen.css';
+@import './styles/06-tema-dasar-form-tombol.css';
+@import './styles/07-tema-sidebar-topbar.css';
+@import './styles/08-tema-kartu-dan-dashboard.css';
+@import './styles/09-tema-halaman-lain-dan-masuk.css';
+@import './styles/10-tema-ikon.css';
+@import './styles/11-tema-roadmap.css';
+@import './styles/12-tema-community.css';
+@import './styles/13-tema-ai-advisor.css';
+@import './styles/14-tema-profile.css';
+@import './styles/15-tema-admin-dosen.css';
+@import './styles/16-perbaikan-tampilan.css';

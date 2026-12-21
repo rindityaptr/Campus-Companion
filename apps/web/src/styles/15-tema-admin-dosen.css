@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Campus Companion — tampilan halaman ADMIN dan DOSEN
+   Tempel di PALING BAWAH apps/web/src/index.css
+   (di bawah kode-semua-halaman.css yang sudah ditempel sebelumnya)
+   ========================================================================== */
+
+/* --- dari admin.css --- */
+html .admin-page, html .admin-dashboard{color:#151e32}
+html .admin-page h1{color:#131a2b}
+html .admin-page h2{color:#131a2b}
+html .admin-heading p{color:#777168;font-size:13.5px}
+html .admin-page .button, html .admin-dashboard .button{font-size:13px}
+html .admin-page .primary, html .admin-dashboard .primary{background:#365ba1;box-shadow:0 7px 16px #365ba130}
+html .admin-page .primary:hover, html .admin-dashboard .primary:hover{background:#2e4f8c}
+html .admin-hero{background:linear-gradient(105deg,#f2f4f9 0%,#f4f7fb 50%,#e8edf6 100%);border:1px solid #edeae4}
+html .admin-hero h1{color:#131a2b}
+html .admin-hero p{font-size:13.5px;color:#777168}
+html .admin-mountain.back{background:#40619e}
+html .admin-mountain.back:after{background:#38507d}
+html .admin-mountain.front{background:#4162a1}
+html .admin-mountain.front:after{background:#39517e}
+html .admin-flag{border-left:3px solid #1c2740}
+html .admin-flag:after{border-top:9px solid #365ba1}
+html .admin-menu-card{border:1px solid #ece9e3}
+html .admin-menu-card:hover{border-color:#e4e9f4}
+html .admin-icon.blue{background:#eef1f8;color:#345ba4}
+html .admin-menu-card h3{color:#131a2b}
+html .admin-menu-value{color:#131a2b}
+html .admin-menu-card p{font-size:13px;color:#777168}
+html .admin-card-link, html .admin-inline-link{font-size:13px;color:#365ba1}
+html .admin-dashboard-footer{color:#918a81;font-size:12px}
+html .admin-table-card, html .admin-form-card, html .admin-detail-card, html .admin-student-hero, html .admin-student-table{border:1px solid #ece9e3}
+html .admin-table{font-size:13px;color:#161f34}
+html .admin-table th{font-size:13px;background:#faf9f8;color:#79736a;border-bottom:1px solid #ece9e3}
+html .admin-table td{border-bottom:1px solid #efece7}
+html .admin-table td strong{font-size:13px;color:#131a2b}
+html .admin-table td small{color:#7c756b;font-size:11.5px}
+html .admin-category{font-size:11.5px}
+html .admin-category.academic{background:#eef1f8;color:#365ba1}
+html .admin-edit, html .admin-delete{font-size:12px}
+html .admin-edit{background:#eef1f8;color:#355ba3}
+html .admin-back{font-size:13px;color:#1a243b}
+html .admin-form-card label{font-size:13px;color:#223050}
+html .admin-form-card input, html .admin-form-card select, html .admin-form-card textarea, html .admin-filter input, html .admin-filter select, html .admin-detail-card select{border-color:#ece9e3;font-size:13px;color:#19233a}
+html .admin-form-card input::placeholder, html .admin-form-card textarea::placeholder, html .admin-filter input::placeholder, html .admin-search-label input::placeholder{color:#9c968e}
+html .admin-optional{color:#888177}
+html .admin-cancel{font-size:13px}
+html .admin-empty{color:#817a70;font-size:13px}
+html .admin-outline{border:1px solid #365ba1;color:#365ba1}
+html .admin-outline:hover{background:#f2f5fa}
+html .admin-stat{border:1px solid #ece9e3}
+html .admin-stat strong{color:#131a2b}
+html .admin-stat small{font-size:11.5px;color:#79736a}
+html .admin-filter{border:1px solid #ece9e3}
+html .admin-list-count{font-size:12px;color:#7d766c}
+html .admin-privacy-note{font-size:12px;color:#7d766c}
+html .admin-progress-bar{background:#f2f0ec}
+html .admin-progress-bar span{background:#365ba1}
+html .admin-table-progress b{font-size:12px}
+html .admin-detail-link{font-size:12px}
+html .admin-large-avatar{background:#eef1f8;color:#365ba1}
+html .admin-student-title p{font-size:13.5px;color:#777168}
+html .admin-student-tags span{font-size:11.5px;border:1px solid #ece9e3;background:#f9f8f7}
+html .admin-outline-danger{font-size:12px}
+html .admin-detail-card p{font-size:13px;color:#777168}
+html .admin-detail-card p strong{color:#161f34}
+html .admin-detail-card label{font-size:13px}
+html .admin-info div{border-bottom:1px solid #f4f3f0;font-size:13px}
+html .admin-info dt{color:#777168}
+html .admin-activity-stats div{background:#f8f7f5}
+html .admin-download-evidence{color:#365ba1;font-size:11.5px}
+html .admin-progress-heading span{font-size:12px;color:#7d766c}
+html .admin-progress-group h3{font-size:12px;color:#777168}
+html .admin-progress-item{border-top:1px solid #f4f3f0;font-size:13px}
+html .admin-progress-item small{font-size:11.5px;color:#888076}
+html .admin-check{background:#f5f4f1;color:#aca7a0}
+/* --- dari admin-management.css --- */
+html .pa-alert{font-size:12px}
+html .pa-table{font-size:12px}
+html .pa-table th{font-size:11.5px;color:#79736a}
+html .pa-table td small{font-size:11.5px}
+html .pa-actions button, html .pa-actions a, html .admin-mod-filter button{background:#f4f7fb;border:1px solid #edeae4;color:#38558b;font-size:11.5px}
+html .pa-form label{font-size:11.5px;color:#716b63}
+html .pa-form input, html .pa-form select{font-size:12px;border-color:#ece9e3}
+html .pa-form .button{font-size:12px}
+html .pa-form p, html .pa-history p{font-size:12px;color:#807970}
+html .pa-form .admin-inline-link{font-size:11.5px}
+html .pa-history-row{border-top:1px solid #f3f1ee;font-size:12px}
+html .pa-history-pagination{color:#777168;font-size:11.5px}
+html .admin-mod-tabs button{border:1px solid #ece9e3;color:#151e32;font-size:12px}
+html .admin-mod-tabs button.selected{background:#365ba1;border-color:#365ba1}
+html .admin-mod-tabs button span{background:#f5f3f0;color:#5d5851}
+html .admin-reference-empty{border:1px dashed #ece9e3;color:#777168;font-size:13px}
+html .admin-reference-empty strong{color:#131a2b}
+html .admin-reference-empty p{font-size:12px}
+html .admin-moderation-card{border:1px solid #ece9e3}
+html .mod-author .avatar{font-size:11.5px}
+html .mod-card-top strong, html .mod-card-top h3{font-size:13px}
+html .mod-card-top small{font-size:11.5px}
+html .admin-moderation-card p{color:#5a554f;font-size:13px}
+html .mod-post-preview{background:#fbfaf8;font-size:12px}
+html .mod-history{font-size:12px;color:#777168}
+html .mod-history>div{border-bottom:1px solid #ece9e3}
+html .admin-mod-filter, html .knowledge-filter{border:1px solid #ece9e3}
+html .admin-mod-filter input, html .knowledge-filter input, html .knowledge-filter select, html .knowledge-test input{border-color:#ece9e3;font-size:12px}
+html .knowledge-stats>div{border:1px solid #ece9e3}
+html .knowledge-test h2{font-size:13.5px}
+html .knowledge-test p{font-size:12px;color:#777168}
+html .admin-page .admin-subtle{background:#f8f7f5;color:#182239;border:1px solid #ece9e3}
+html .knowledge-test-results{font-size:12px}
+html .knowledge-item small{font-size:11.5px}
+@media(max-width:540px){
+  html .knowledge-stats small{font-size:11px}
+}
+/* --- dari admin-reports.css --- */
+html .report-page{color:#151e32}
+html .report-heading p, html .report-card>p{color:#777168;font-size:13px}
+html .report-select select{border-color:#ece9e3;color:#151e32;font-size:13px}
+html .report-stat, html .report-card{border:1px solid #ece9e3}
+html .report-stat small, html .report-stat span{color:#777168;font-size:12px}
+html .report-stat strong{color:#131a2b}
+html .report-stat strong.report-blue{color:#365ba1}
+html .report-bar-space{border-bottom:1px solid #f1efeb}
+html .report-bar-value{font-size:13px}
+html .report-bar{background:linear-gradient(#416bb8,#355ba3)}
+html .report-bar-column small{font-size:11.5px;color:#777168}
+html .report-cohort{font-size:13px}
+html .report-cohort small, html .report-requirement small{font-size:11.5px;color:#777168}
+html .report-track{background:#f1efeb}
+html .report-requirement{border-bottom:1px solid #f3f1ee;font-size:12px}
+html .report-requirement-value{color:#777168;font-size:11.5px}
+html .report-requirement-value b{color:#151e32}
+html .report-pill{font-size:11.5px}
+html .report-empty{color:#777168!important;font-size:12px!important}
+html .report-attention-row{border-bottom:1px solid #f3f2f0;font-size:12px}
+html .report-attention-meta span{color:#777168}
+html .report-attention-meta b{color:#151e32}
+html .report-attention-unfinished{background:#f8f7f4;color:#524d47}
+html .report-attention-reason, html .report-attention-recommendation{color:#5d5750}
+html .report-attention-recommendation b{color:#314a79}
+html .report-note{font-size:11.5px!important;color:#777168!important}
+html .report-activity>div{background:#f8f7f4}
+html .report-activity small{font-size:11.5px;color:#777168}
+html .report-advisor{border-bottom:1px solid #f2f1ee;font-size:12px}
+html .report-advisor span{color:#777168}
+@media(max-width:540px){
+  html .report-bar-column small{font-size:11px}
+}
+@media print{
+  html .report-card, html .report-stat{border:1px solid #dfdcd6}
+  html .report-page{font-size:11.5px}
+}
+/* --- dari admin-settings.css --- */
+html .academic-settings-intro{font-size:13px;color:#777168}
+html .academic-settings-card{border:1px solid #ece9e3}
+html .academic-settings-card h2{color:#131a2b}
+html .academic-settings-card>p{font-size:13px;color:#777168}
+html .academic-settings label{font-size:12px;color:#223050}
+html .academic-settings input, html .academic-settings select{font-size:13px;border:1px solid #ece9e3;color:#161f34}
+html .academic-hint{color:#7d766c;font-size:11.5px}
+html .academic-result{background:#f8f7f4}
+html .academic-result small{color:#777168;font-size:11.5px}
+html .academic-result strong{color:#151e32}
+html .academic-settings-card .academic-period-note{font-size:11.5px;color:#777168}
+html .academic-settings-card .error, html .academic-settings-card .success{font-size:12px}
+/* --- dari advisor-students.css --- */
+html .advisor-students{color:#1c2740}
+html .advisor-heading p{color:#797269;font-size:13.5px}
+html .advisor-stat, html .advisor-card, html .advisor-student-profile{border:1px solid #ece9e3}
+html .advisor-stat span{color:#797269;font-size:13px}
+html .advisor-stat strong{color:#1c2740}
+html .advisor-card-title small{color:#797269;font-size:11.5px}
+html .advisor-student-row{border-top:1px solid #f4f3f0}
+html .advisor-student-row:hover{background:#f8f9fc}
+html .advisor-student-name strong{font-size:13px}
+html .advisor-student-name small, html .advisor-count{color:#797269;font-size:11.5px}
+html .advisor-progress strong{font-size:12px}
+html .advisor-progress i{background:#f1efec}
+html .advisor-status{background:#f4f3f0;color:#797269;font-size:11.5px}
+html .advisor-queue-row{border-bottom:1px solid #f4f3f0;color:#1c2740}
+html .advisor-queue-row strong{font-size:13px}
+html .advisor-queue-row small{color:#797269;font-size:11.5px}
+html .advisor-queue-row span{font-size:11.5px}
+html .advisor-summary h3{font-size:13px}
+html .advisor-summary p, html .advisor-detail-side p{color:#797269;font-size:12px}
+html .advisor-refresh{background:#355ba3;font-size:12px}
+html .advisor-empty, html .advisor-empty-small{color:#797269;font-size:13px}
+html .advisor-back{color:#1c2740;font-size:13px}
+html .advisor-avatar{background:#edf1f8;color:#355ba3}
+html .advisor-profile-info p, html .advisor-profile-info small{color:#797269;font-size:12px}
+html .advisor-profile-progress span{color:#797269;font-size:11.5px}
+html .advisor-alert, html .advisor-message{font-size:13px}
+html .advisor-message{background:#f0f3f9;color:#355083}
+html .advisor-evidence{border-top:1px solid #f4f3f0}
+html .advisor-evidence-head strong{font-size:13px}
+html .advisor-evidence-head small, html .advisor-no-file{color:#797269;font-size:11.5px}
+html .advisor-file{font-size:11.5px}
+html .advisor-review textarea{border:1px solid #ece9e3;font-size:12px}
+html .advisor-review button, html .advisor-cancel{font-size:12px}
+html .advisor-student-note, html .advisor-existing-note{background:#f9f8f7;color:#797269;font-size:11.5px}
+html .advisor-schedule-row{border-bottom:1px solid #f4f3f0;font-size:12px}
+html .advisor-schedule-row span{color:#797269}
+/* --- dari roadmap-extras.css --- */
+html .advisor-verification{color:#1d2944}
+html .advisor-verification-heading h1{color:#1a243d}
+html .advisor-verification-heading p{color:#777067}
+html .advisor-verification-stat{border:1px solid #ece9e3}
+html .advisor-stat-icon.blue{color:#355ba3;background:#eef1f8}
+html .advisor-verification-stat small{color:#777067;font-size:13px}
+html .advisor-verification-stat h2{color:#1a243d}
+html .advisor-verification-stat span{font-size:12px;color:#777067}
+html .advisor-verification-panel{border:1px solid #ece9e3}
+html .advisor-panel-heading{color:#355ba3}
+html .advisor-panel-heading h2{color:#1a243d}
+html .advisor-panel-description{font-size:13.5px;color:#777067}
+html .advisor-requirement-item, html .advisor-submission-student{border-top:1px solid #f1efeb;color:#1d2944}
+html .advisor-requirement-item:hover, html .advisor-submission-student:hover{background:#f6f8fb}
+html .advisor-requirement-icon, html .advisor-student-avatar{background:#eff2f8;color:#355ba3}
+html .advisor-requirement-copy b, html .advisor-student-copy b{color:#1a243d}
+html .advisor-requirement-copy small, html .advisor-student-copy small{font-size:13px;color:#777067}
+html .advisor-requirement-item>svg:last-child, html .advisor-submission-student>svg:last-child{color:#1d2944}
+html .advisor-back-button{color:#355ba3;font-size:13.5px}
+html .advisor-back-button:hover{color:#2a4474}
+html .advisor-submission-status{font-size:12px}
+html .advisor-verification-empty{color:#777067}
+html .advisor-verification-empty p{font-size:13.5px}
+html .advisor-detail-student{border-bottom:1px solid #f1efeb}
+html .advisor-detail-student h3{color:#1a243d}
+html .advisor-detail-student p{font-size:13.5px;color:#777067}
+html .advisor-detail-requirement{background:#f4f6fa}
+html .advisor-detail-requirement small{font-size:13px;color:#777067}
+html .advisor-detail-requirement b{color:#1d2944}
+html .advisor-detail-document{border-bottom:1px solid #f1efeb}
+html .advisor-detail-document h3{color:#1a243d}
+html .advisor-document-actions p{font-size:13.5px;color:#777067}
+html .advisor-verification-form label{font-size:13.5px;color:#1d2944}
+html .advisor-verification-form select, html .advisor-verification-form textarea{border:1px solid #ece9e3;color:#1d2944}
+html .advisor-verification-form select:focus, html .advisor-verification-form textarea:focus{outline:2px solid #e4e9f4;border-color:#355ba3}
+html .advisor-verification-form label small{color:#777067;font-size:12px}
+@media (max-width: 600px){
+  html .advisor-verification-heading p{font-size:13px}
+  html .advisor-requirement-copy b, html .advisor-student-copy b{font-size:13px}
+  html .advisor-requirement-copy small, html .advisor-student-copy small{font-size:12px}
+  html .advisor-submission-status{font-size:11.5px}
+}
+html .advisor-evidence-preview{background:#f9f8f7;border:1px solid #ece9e3}
+/* --- dari ../../index.css --- */
+html .advisor-dash-stat{border:1px solid #eeebe5;box-shadow:0 4px 14px #212e4d08}
+html .advisor-dash-stat>span.blue{color:#355ba3;background:#edf0f7}
+html .advisor-dash-stat small{color:#777168;font-size:12px}
+html .advisor-dash-stat strong{color:#202d4a}
+html .advisor-dash-stat p{font-size:11.5px;color:#877f75}
+html .advisor-dash-panel{border:1px solid #eeebe5;box-shadow:0 4px 14px #212e4d08}
+html .advisor-dash-panel-heading h2{color:#202d4a}
+html .advisor-dash-panel-heading h2 svg{color:#355ba3}
+html .advisor-dash-panel-heading p{font-size:12px;color:#877f75}
+html .advisor-dash-donut strong{color:#202d4a}
+html .advisor-dash-donut span{font-size:12px;color:#777168}
+html .advisor-dash-legend span{font-size:12px;color:#777168}
+html .advisor-dash-legend b{color:#202d4a}
+html .advisor-dash-average{border-top:1px solid #f3f0ec}
+html .advisor-dash-average span{font-size:12px;color:#777168}
+html .advisor-dash-average strong{color:#355ba3}
+html .advisor-dash-average>div{background:#f3f0ec}
+html .advisor-dash-average>div i{background:#365eaa}
+html .advisor-dash-chart-legend span{color:#777168;font-size:11.5px}
+html .advisor-chart-gridline{stroke:#f3f0ec}
+html .advisor-chart-approved{stroke:#365eaa}
+html .advisor-chart-approved-dot{fill:#365eaa}
+html .advisor-chart-label{fill:#777168;font-size:12px}
+html .advisor-dash-activity .advisor-dash-panel-heading a{font-size:12px}
+html .advisor-dash-activity-item{border-bottom:1px solid #f3f1ee}
+html .advisor-dash-activity-item:hover strong{color:#355ba3}
+html .advisor-dash-activity-item .activity-icon.blue{color:#355ba3;background:#edf0f7}
+html .advisor-dash-activity-item strong{font-size:13px;color:#202d4a}
+html .advisor-dash-activity-item small{font-size:11.5px;color:#8d867c}
+html .advisor-dash-activity-item p{font-size:12px;color:#5b5650}
+html .advisor-dash-empty{color:#877f75}
+html .advisor-dash-empty strong{font-size:13.5px;color:#5b5650}
+html .advisor-dash-empty p{font-size:12px}
+
+/* --- penyesuaian tangan: admin --- */
+html .admin-hero {
+  min-height: 220px;
+  background: #fffdf8;
+  border: 1px solid #e6e1d7;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+html .admin-hero h1 { font-size: 32px; color: #1b2333; }
+html .admin-hero h1 > span[aria-hidden] { display: none; }
+html .admin-hero h2 { font-size: 17px; color: #34405a; font-weight: 600; }
+html .admin-hero p { color: #6b6457; font-size: 14px; }
+html .admin-mountain.back { background: #d9cfbd; }
+html .admin-mountain.back::after { background: #c9bda6; }
+html .admin-mountain.front { background: #34405a; }
+html .admin-mountain.front::after { background: #1b2333; }
+html .admin-cloud { background: #efe8da; opacity: 1; }
+html .admin-flag { border-left-color: #1b2333; }
+html .admin-flag::after { border-top-color: #d48a2c; }
+
+html .admin-page .primary,
+html .admin-dashboard .primary { background: #1b2333; box-shadow: none; }
+html .admin-page .primary:hover,
+html .admin-dashboard .primary:hover { background: #2a3448; }
+html .admin-outline { border-color: #d9d3c6; color: #1b2333; }
+html .admin-outline:hover { background: #f6f4ef; }
+html .admin-edit { background: #f3f0e8; color: #1b2333; }
+html .admin-edit:hover { background: #e9e3d6; }
+html .admin-delete { background: #fbecea; color: #9d3b30; }
+html .admin-delete:hover { background: #f5dcd8; }
+html .admin-outline-danger { border-color: #e7b9b2; color: #9d3b30; }
+
+html .admin-page h1 { font-size: 28px; }
+html .admin-menu-card,
+html .admin-table-card,
+html .admin-form-card,
+html .admin-detail-card,
+html .admin-student-hero,
+html .admin-student-table,
+html .admin-stat,
+html .admin-filter {
+  border-color: #e6e1d7;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+html .admin-menu-card:hover { border-color: #d9d3c6; }
+html .admin-menu-value,
+html .admin-stat strong { font-family: 'Fraunces', Georgia, serif; font-weight: 600; color: #1b2333; }
+html .admin-icon.blue,
+html .advisor-dash-stat > span.blue,
+html .advisor-stat-icon.blue { background: #edf0f6; color: #2f528f; }
+html .admin-icon.green,
+html .advisor-dash-stat > span.green,
+html .advisor-stat-icon.green { background: #edf6ef; color: #2c7046; }
+html .admin-icon.purple,
+html .advisor-dash-stat > span.purple { background: #f3f0e8; color: #34405a; }
+html .admin-icon.orange,
+html .advisor-stat-icon.orange { background: #fbf2e3; color: #a8661a; }
+html .advisor-dash-stat > span.red,
+html .advisor-stat-icon.red { background: #fbecea; color: #9d3b30; }
+html .admin-category.academic { background: #edf0f6; color: #2f528f; }
+html .admin-category.nonacademic { background: #fbf2e3; color: #8a5a17; }
+html .admin-table th { background: #faf8f4; color: #6b6457; border-bottom-color: #e6e1d7; }
+html .admin-table td { border-bottom-color: #f0ece4; }
+html .admin-progress-bar { background: #eeebe4; }
+html .admin-progress-bar span { background: #2f528f; }
+
+/* --- penyesuaian tangan: dosen --- */
+html .blue-dot { background: #2f528f; }
+html .orange-dot { background: #d48a2c; }
+html .gray-dot { background: #d9d3c6; }
+html .advisor-chart-approved { stroke: #2f528f; }
+html .advisor-chart-approved-dot { fill: #2f528f; }
+html .advisor-chart-pending { stroke: #d48a2c; }
+html .advisor-chart-pending-dot { fill: #d48a2c; }
+html .advisor-dash-average > div i { background: #2f528f; }
+html .advisor-dash-average strong { color: #1b2333; }
+
+/* Tombol verifikasi akun mahasiswa oleh admin */
+html .admin-student-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+html .admin-verify-button{display:inline-flex;align-items:center;gap:6px;border:1px solid #1b2333;background:#1b2333;color:#fff;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+html .admin-verify-button:disabled { opacity: .6; cursor: wait }
+@media (max-width:640px){html .admin-student-actions{justify-content:flex-start;width:100%}}
+
+/* Daftar Dosen PA: tiap dosen tampil sebagai kartu rapi (tidak berdesakan). */
+html .pa-lecturers{display:flex;flex-direction:column;gap:10px}
+html .pa-lecturer{border:1px solid #ece9e3;border-radius:12px;background:#fff;padding:14px 16px}
+html .pa-lecturer.is-disabled{background:#faf9f7}
+html .pa-lecturer.is-editing{border-color:#d48a2c;box-shadow:0 0 0 3px #d48a2c22}
+html .pa-lecturer-main{display:flex;align-items:center;gap:12px}
+html .pa-avatar{width:40px;height:40px;border-radius:50%;background:#f1ede5;color:#1b2333;display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+html .pa-lecturer-info{flex:1;min-width:0}
+html .pa-lecturer-info strong{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#131a2b}
+html .pa-lecturer-info small{display:block;font-size:12px;color:#807970;margin-top:2px}
+html .pa-lecturer-info .pa-email{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .pa-inactive-badge{font-style:normal;font-size:10.5px;font-weight:600;color:#9a5d14;background:#fbf2e3;border:1px solid #f0d6ad;border-radius:20px;padding:2px 8px}
+html .pa-lecturer-stats{display:flex;gap:8px;flex-shrink:0}
+html .pa-lecturer-stats span{display:flex;flex-direction:column;align-items:center;min-width:86px;padding:7px 10px;border-radius:10px;background:#f8f7f5;font-size:10.5px;color:#807970;text-align:center;line-height:1.3}
+html .pa-lecturer-stats b{font-size:16px;color:#131a2b}
+html .pa-lecturer-stats .is-waiting{background:#fbf2e3}
+html .pa-lecturer-stats .is-waiting b{color:#b4701c}
+html .pa-lecturer .pa-actions{margin-top:12px;padding-top:12px;border-top:1px solid #f3f1ee;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html .pa-lecturer .pa-actions button{padding:7px 12px;border-radius:8px}
+html .pa-actions-gap{flex:1}
+@media (max-width:640px){
+  html .pa-lecturer-main{flex-wrap:wrap}
+  html .pa-lecturer-stats{width:100%}
+  html .pa-lecturer-stats span{flex:1}
+  html .pa-actions-gap{display:none}
+  html .pa-lecturer .pa-actions{display:grid;grid-template-columns:1fr 1fr}
+}
+
+/* ===== Moderasi Community (tampilan ringkas) ===== */
+html .mod-v2 .mod-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+html .mod-v2 .admin-mod-tabs{margin:0}
+html .mod-v2 .admin-mod-tabs button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #ece9e3;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#151e32}
+html .mod-v2 .admin-mod-tabs button.selected{background:#1b2333;border-color:#1b2333;color:#fff}
+html .mod-v2 .admin-mod-tabs button span{background:#f1ede5;color:#5d5851;border-radius:999px;padding:1px 7px;font-size:11px;margin:0}
+html .mod-v2 .admin-mod-tabs button span.has-count{background:#b4483c;color:#fff}
+html .mod-v2 .admin-mod-tabs button.selected span{background:#ffffff2e;color:#fff}
+html .mod-v2 .mod-search{display:flex;gap:8px;flex:0 1 340px;min-width:0}
+html .mod-v2 .mod-search input{flex:1;min-width:0;height:38px;border:1px solid #ece9e3;border-radius:10px;padding:0 12px;font-size:12.5px;background:#fff}
+html .mod-v2 .mod-search button{height:38px;padding:0 16px;border:1px solid #ece9e3;border-radius:10px;background:#fff;color:#151e32;font-weight:600;font-size:12.5px;cursor:pointer}
+html .mod-v2 .mod-kind{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:#edf0f6;color:#2f528f;white-space:nowrap}
+html .mod-v2 .mod-kind.event{background:#fbf2e3;color:#b4701c}
+html .mod-v2 .mod-danger{background:#b4483c;color:#fff;border:1px solid #b4483c;border-radius:9px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+html .mod-v2 .mod-danger:hover{background:#9d3b30}
+html .mod-v2 .mod-outline{background:#fff;color:#151e32;border:1px solid #ece9e3;border-radius:9px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+html .mod-v2 .mod-danger:disabled,html .mod-v2 .mod-outline:disabled{opacity:.6;cursor:wait}
+html .mod-v2 .mod-link{background:none;border:0;padding:0;color:#151e32;font-weight:600;font-size:12px;cursor:pointer;white-space:nowrap}
+html .mod-v2 .mod-link:hover{color:#d48a2c}
+html .mod-v2 .mod-report-pill{display:inline-flex;align-items:center;gap:5px;background:#f8e9e7;color:#b4483c;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+html .mod-v2 .mod-report-pill.small{padding:3px 8px;font-size:10.5px}
+/* Kartu laporan */
+html .mod-v2 .mod-report-card{display:flex;justify-content:space-between;gap:20px;background:#fff;border:1px solid #ece9e3;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+html .mod-v2 .mod-report-body{flex:1;min-width:0}
+html .mod-v2 .mod-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#807970}
+html .mod-v2 .mod-meta b{color:#151e32}
+html .mod-v2 .mod-nim{color:#807970}
+html .mod-v2 .mod-hidden-badge{font-size:10.5px;background:#f1ede5;color:#5d5851;border-radius:6px;padding:2px 8px}
+html .mod-v2 .mod-text{margin:10px 0 8px;font-size:13px;color:#2b3346;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+html .mod-v2 .mod-report-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+html .mod-v2 .mod-reasons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+html .mod-v2 .mod-reasons span{font-size:11px;font-weight:600;color:#b4701c;background:#fbf2e3;border-radius:6px;padding:3px 8px}
+html .mod-v2 .mod-report-actions{display:flex;gap:8px;margin-top:2px}
+/* Daftar semua postingan */
+html .mod-v2 .mod-post-list{display:flex;flex-direction:column;gap:10px}
+html .mod-v2 .mod-post-row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #ece9e3;border-radius:12px;padding:12px 16px}
+html .mod-v2 .mod-post-row.is-hidden{background:#faf9f7}
+html .mod-v2 .mod-post-row.is-hidden strong{color:#807970}
+html .mod-v2 .mod-post-copy{flex:1;min-width:0}
+html .mod-v2 .mod-post-copy strong{display:block;font-size:13.5px;color:#131a2b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .mod-v2 .mod-post-copy small{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px;font-size:11.5px;color:#807970}
+html .mod-v2 .mod-post-copy small b{font-weight:500;color:#807970}
+html .mod-v2 .mod-post-copy em{font-style:normal;color:#b4483c}
+html .mod-v2 .mod-post-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+html .mod-v2 .mod-post-actions .mod-danger,html .mod-v2 .mod-post-actions .mod-outline{padding:7px 14px}
+html .mod-v2 .mod-filter-note{font-size:12px;color:#807970;margin:0 0 10px}
+@media (max-width:700px){
+  html .mod-v2 .mod-search{flex:1 1 100%}
+  html .mod-v2 .mod-report-card{flex-direction:column;gap:12px}
+  html .mod-v2 .mod-report-side{align-items:flex-start}
+  html .mod-v2 .mod-reasons{justify-content:flex-start}
+  html .mod-v2 .mod-post-row{flex-wrap:wrap}
+  html .mod-v2 .mod-post-copy{flex-basis:calc(100% - 80px)}
+  html .mod-v2 .mod-post-actions{width:100%;justify-content:flex-end}
+}
+
+/* ===== Modal Tambah akun mahasiswa: rapi, muat di layar, warna tema ===== */
+html .admin-add-student{max-width:560px;width:calc(100% - 24px);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border:1px solid #ece9e3;border-radius:16px;padding:24px 26px;gap:6px}
+html .admin-add-student h2{font-size:20px;color:#131a2b;letter-spacing:-.3px}
+html .admin-add-student p{color:#807970;font-size:12.5px;line-height:1.55}
+html .admin-add-student .pa-form label{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;font-size:12px;color:#5d5851;font-weight:600}
+html .admin-add-student .pa-form input,html .admin-add-student .pa-form select{height:40px;border:1px solid #ece9e3;border-radius:10px;background:#fff;font-size:13px;padding:0 12px;color:#151e32;width:100%}
+html .admin-add-student .pa-form input:focus,html .admin-add-student .pa-form select:focus{outline:none;border-color:#1b2333;box-shadow:0 0 0 3px #1b233314}
+html .admin-add-student .add-student-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html .admin-add-student .add-student-password{display:flex;gap:8px;width:100%}
+html .admin-add-student .add-student-password input{flex:1;min-width:0;font-family:ui-monospace,monospace;letter-spacing:1px}
+html .admin-add-student .add-student-password .button{flex:0 0 auto;width:auto;margin:0;min-height:40px;padding:0 14px;white-space:nowrap}
+html .admin-add-student .pa-form .checkbox-label{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:#5d5851;margin-top:14px}
+html .admin-add-student .pa-form .checkbox-label input{width:16px;height:16px;accent-color:#1b2333}
+html .admin-add-student .button.primary{background:#1b2333;color:#fff;box-shadow:none;border:0;border-radius:10px;min-height:44px;font-weight:600}
+html .admin-add-student .button.primary:hover{background:#2b3346}
+html .admin-add-student .button.light{background:#f8f7f5;color:#151e32;border:1px solid #ece9e3;border-radius:10px;box-shadow:none}
+html .admin-add-student .button.light:hover{background:#f1ede5}
+html .admin-add-student .pa-form>.button.primary{width:100%;margin-top:16px}
+html .admin-add-student .add-student-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+html .admin-add-student .add-student-actions .button{flex:1;width:auto}
+html .admin-add-student .admin-info{margin:12px 0}
+@media (max-width:560px){html .admin-add-student .add-student-row{grid-template-columns:1fr;gap:0}}

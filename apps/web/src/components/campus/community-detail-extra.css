@@ -1,0 +1,35 @@
+/* Tampilan laporan dan percakapan Community. */
+body:has(.community-report-dialog) [data-state="open"].fixed.inset-0{background:rgba(24,48,83,.43);backdrop-filter:blur(3px)}
+.community-report-dialog{width:min(440px,calc(100% - 32px));max-width:440px;padding:24px;max-height:calc(100dvh - 32px)}
+.community-report-dialog>h2{display:flex;align-items:center;gap:9px;margin:1px 30px 8px 0;font-size:18px;font-weight:800}
+.community-report-dialog>p:not(.success){color:#7589a5;font-size:12px;line-height:1.7;margin:0 0 14px}
+.community-report-dialog .report-reasons{border:0;padding:0;margin:0;display:grid;gap:6px}
+.community-report-dialog .report-reasons label{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;padding:9px 12px;border:1px solid #dce5f3;border-radius:9px;min-height:38px;color:#304767;font-size:12px;font-weight:500;cursor:pointer}
+.community-report-dialog .report-reasons label:has(input:checked){background:#f1f6ff;border-color:#6aa1eb}
+.community-report-dialog .report-reasons input[type=radio]{width:16px;height:16px;margin:0;padding:0;accent-color:#2179e8;flex-shrink:0}
+.community-report-dialog .report-details{display:block;margin:14px 0 6px;font-size:12px;color:#304767}.report-details span{font-weight:400;color:#7589a5}
+.community-report-dialog textarea{min-height:70px;height:70px;display:block;resize:vertical}.community-report-dialog .community-modal-actions{margin-top:16px;gap:8px}
+.community-report-dialog .report-cancel{border-color:#dce5f3;color:#10294e}.community-report-dialog .report-submit{background:#db2026;box-shadow:none}.community-report-dialog .report-submit:hover{background:#ba141b}
+.community-detail-page{max-width:780px}.community-back{padding:0;margin:0 0 14px;color:#10294e;font-size:12px;font-weight:700}.community-back:hover{color:#2179e8}
+.community-detail-post,.community-detail-page .community-comments{background:#fff;border:1px solid #dce5f3;border-radius:16px;padding:24px;margin-bottom:16px}
+.community-detail-post .community-author{margin-bottom:20px}.community-detail-post h3{color:#0b2957}.community-detail-post .community-detail-body{font-size:13px}.community-participation{margin-top:14px}
+.community-detail-page .community-comments{margin-top:0}.community-comments h3{font-size:16px;color:#0b2957;margin:0 0 14px}.community-comment-form{border-bottom:1px solid #e2eaf5;padding-bottom:8px;margin-bottom:4px}.community-comment-form textarea{min-height:90px;font-size:13px;margin:0}.community-comment-form>div{text-align:right;margin-top:10px}.community-comment-form .community-primary{margin:0}.community-comment{padding:14px 0;border-bottom:1px solid #eef2f8}.community-comment:last-child{border-bottom:0}.community-comment .community-avatar{width:42px;height:42px;font-size:12px}.community-comment-content{min-width:0;flex:1}.community-comment-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.community-comment-meta b{font-size:13px;color:#0d254c}.community-comment-meta small{font-size:11px;margin:0;color:#7589a5}.community-comment p{font-size:13px;color:#10294e;line-height:1.5;margin:6px 0}.community-comment-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}.community-comment-actions button{display:flex;align-items:center;gap:5px;padding:2px 0;color:#7589a5;font-size:11px;font-weight:600}.community-comment-actions button:hover{color:#2179e8}
+.community-comment-actions .community-report-button{margin-left:0;color:#7589a5;font-weight:600}
+.community-comment-actions .community-report-button:hover{color:#2179e8}.community-comment-edit textarea{min-height:70px;margin-top:8px}.community-comment-edit>div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.community-comment-edit button{min-height:34px;padding:7px 12px}.community-detail .community-detail-post{border:0;padding:0;margin:0}.community-detail .community-comments{margin-top:20px}
+/* Balasan tersusun di bawah komentar induk. */
+.community-thread{border-bottom:1px solid #e2eaf5;padding:0 0 14px}
+.community-thread:last-child{border-bottom:0}
+.community-thread .community-comment{border:0;padding:14px 0 0}
+.community-thread-children{margin:16px 0 0 48px;padding-left:16px;border-left:2px solid #e0eafa}
+.community-thread-children .community-comment{padding:0 0 14px}
+.community-thread-children .community-comment .community-avatar{width:32px;height:32px;font-size:10px}
+.community-reply-recipient{font-size:11px;font-weight:700;color:#2179e8}
+.community-reply-form{background:#f5f8fd;border:1px solid #dce5f3;border-radius:12px;padding:12px;margin:16px 0 0 48px}
+.community-thread-children .community-reply-form{margin:0 0 14px -18px}
+.community-reply-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#7589a5;margin-bottom:9px}
+.community-reply-heading b{color:#0d254c}.community-reply-heading button{color:#7589a5;font-weight:700;padding:2px 5px}
+.community-reply-form textarea{display:block;width:100%;min-height:70px;height:70px;margin:0;font-size:13px;border-color:#dce5f3;border-radius:10px}
+.community-reply-form textarea:focus{border-color:#2179ff;box-shadow:0 0 0 3px #2179ff18}
+.community-reply-submit{display:flex;justify-content:flex-end;margin-top:8px}.community-reply-form .community-primary{margin:0;min-height:38px}
+.community-reply-form .error{margin:8px 0 0}
+@media(max-width:480px){.community-detail-post,.community-detail-page .community-comments{padding:18px}.community-report-dialog{padding:20px}.community-report-dialog .report-reasons label{min-height:38px}.community-comment-actions{gap:12px}.community-thread-children{margin-left:30px;padding-left:12px}.community-reply-form{margin-left:30px}.community-thread-children .community-reply-form{margin-left:-14px}}

@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Halaman lain: header, hero admin, profil
+   ========================================================================== */
+html .page-heading h1 {
+  color: var(--cc-ink);
+}
+
+html .page-heading p {
+  font-size: 14px;
+}
+
+html .admin-hero {
+  background: #fffdf8;
+  border-color: var(--cc-line);
+  box-shadow: var(--cc-shadow);
+}
+
+html .profile-cover {
+  background: var(--cc-ink);
+}
+
+html .report-bar {
+  background: var(--cc-primary);
+}
+
+html table {
+  font-size: 13px;
+}
+
+html th {
+  color: var(--cc-muted);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .02em;
+  background: #faf8f4;
+}
+
+html td {
+  border-bottom-color: #f0ece4;
+}
+
+html tbody tr:hover td {
+  background: #fcfbf8;
+}
+
+/* Modal konfirmasi */
+html .confirm-overlay {
+  background: rgba(27, 35, 51, .42);
+}
+
+html .confirm-modal {
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(27, 35, 51, .22);
+}
+
+html .confirm-title {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  color: var(--cc-ink);
+  font-size: 20px;
+}
+
+html .confirm-desc {
+  color: var(--cc-muted);
+  font-size: 14px;
+}
+
+html .confirm-cancel {
+  background: var(--cc-paper);
+  border-color: var(--cc-line);
+  color: var(--cc-ink-2);
+  font-size: 13px;
+}
+
+html .confirm-cancel:hover {
+  background: var(--cc-paper-2);
+}
+
+html .confirm-accept {
+  font-size: 13px;
+}
+
+html .confirm-accept.variant-default {
+  background: var(--cc-primary);
+  box-shadow: none;
+}
+
+html .confirm-accept.variant-default:hover {
+  background: var(--cc-primary-d);
+}
+
+/* ==========================================================================
+   Halaman masuk / daftar / reset
+   ========================================================================== */
+html .auth-layout {
+  border-radius: 18px;
+  border: 1px solid var(--cc-line);
+  box-shadow: 0 30px 60px -30px rgba(27, 35, 51, .25);
+}
+
+html .auth-story {
+  background: var(--cc-ink);
+}
+
+html .auth-brand {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+html .auth-story .auth-brand-icon {
+  background: #f2b860;
+  border-radius: 11px;
+}
+
+html .auth-brand-icon span {
+  background: var(--cc-ink);
+  border-radius: 2px;
+}
+
+html .auth-story-eyebrow {
+  color: #f2b860;
+}
+
+html .auth-story h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+html .auth-story p {
+  color: #c3c8d2;
+  font-size: 15px;
+}
+
+html .auth-landscape::before {
+  background: #232d40;
+}
+
+html .auth-sun {
+  background: #f2b860;
+}
+
+html .auth-mountain.back {
+  background: #3b4a66;
+}
+
+html .auth-mountain.front {
+  background: #2d3950;
+}
+
+html .auth-flag {
+  border-left-color: #f6f4ef;
+}
+
+html .auth-flag::after {
+  border-top-color: #f2b860;
+}
+
+html .student-reset-story-footer {
+  background: #141b28;
+  color: #c3c8d2;
+  font-size: 11px;
+}
+
+html .auth-card h2 {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -.02em;
+  color: var(--cc-ink);
+}
+
+html .auth-card-inner>p {
+  color: var(--cc-muted);
+  font-size: 14px;
+}
+
+html .auth-card label {
+  font-size: 13px;
+  color: var(--cc-ink);
+}
+
+html .auth-card input {
+  border-color: var(--cc-line-2);
+  font-size: 14px;
+}
+
+html .auth-card input:focus {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 3px rgba(47, 82, 143, .14);
+}
+
+html .auth-card .auth-hint {
+  font-size: 12px;
+  color: var(--cc-soft);
+}
+
+html .auth-card .forgot-row .text-button,
+html .login-options .text-button,
+html .auth-card .signin-note .text-button,
+html .student-reset-links button {
+  color: var(--cc-primary);
+  font-size: 13px;
+}
+
+html .auth-card .signin-note {
+  font-size: 13px;
+  color: var(--cc-muted);
+}
+
+html .auth-card form .button,
+html .login-card form .login-submit,
+html .student-reset-primary {
+  background: var(--cc-ink);
+  box-shadow: none;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+html .auth-card form .button:hover,
+html .login-card form .login-submit:hover,
+html .student-reset-primary:hover {
+  background: #2a3448;
+}
+
+html .auth-card .role-info,
+html .student-reset-instructions {
+  background: var(--cc-paper);
+  color: var(--cc-ink-2);
+  border: 1px solid var(--cc-line);
+  font-size: 13px;
+}
+
+html .auth-card .role-info strong {
+  color: var(--cc-ink);
+}
+
+html .login-card .login-role-selector {
+  background: var(--cc-paper-2);
+  border: 1px solid var(--cc-line);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+html .login-card .login-role-selector button {
+  color: var(--cc-muted);
+  font-size: 13px;
+  min-height: 38px;
+  border-radius: 7px;
+}
+
+html .login-card .login-role-selector button.selected {
+  background: #fff;
+  color: var(--cc-ink);
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .1), 0 0 0 1px var(--cc-line);
+}
+
+html .login-options .checkbox-label {
+  font-size: 13px;
+  color: var(--cc-ink-2);
+}
+
+html .login-admin-note,
+html .login-card .auth-card-inner>.login-role-note {
+  font-size: 12px;
+  color: var(--cc-soft);
+}
+
+html .login-admin-note a {
+  color: var(--cc-ink-2);
+}
+
+html .login-admin-note a:hover {
+  color: var(--cc-primary);
+}
+
+@media (max-width: 800px) {
+  html .auth-story h1 {
+    font-size: 28px;
+  }
+
+  html .auth-card h2 {
+    font-size: 27px;
+  }
+
+  html .dash-welcome h1 {
+    font-size: 27px;
+  }
+
+  html .dash-countdown strong {
+    font-size: 52px;
+  }
+
+  html .reference-shell .nav-item.active::before,
+  html .admin-shell .nav-item.active::before {
+    left: -16px;
+  }
+}
+
+@media (max-width: 540px) {
+  html .dash-welcome {
+    padding: 24px 22px;
+  }
+
+  html .dash-welcome h1 {
+    font-size: 25px;
+  }
+
+  html .dash-hero-links a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+

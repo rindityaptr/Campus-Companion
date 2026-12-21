@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Ikon pengganti emoji & tanda panah teks
+   ========================================================================== */
+html .cc-ico,
+html .cc-ico-l,
+html .cc-ico-inline {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -3px;
+  stroke-width: 2.25;
+  transition: transform .2s ease;
+}
+
+html .cc-ico {
+  margin-left: 5px;
+}
+
+html .cc-ico-l {
+  margin-right: 7px;
+}
+
+html .cc-ico-inline {
+  margin: 0 5px;
+  vertical-align: -2px;
+  color: var(--cc-soft);
+}
+
+html .cc-ico-accent {
+  color: var(--cc-accent);
+}
+
+/* Panah "lanjut" bergeser sedikit ke kanan saat disentuh */
+html a:hover>.cc-ico,
+html button:hover>.cc-ico,
+html a:focus-visible>.cc-ico,
+html button:focus-visible>.cc-ico {
+  transform: translateX(3px);
+}
+
+/* Panah "kembali" bergeser ke kiri */
+html a:hover>.cc-ico-l.lucide-arrow-left,
+html button:hover>.cc-ico-l.lucide-arrow-left {
+  transform: translateX(-3px);
+}
+
+/* Ikon "saran lain" berputar setengah lingkaran */
+html button:hover>.lucide-rotate-cw {
+  transform: rotate(180deg);
+  transition-duration: .4s;
+}
+
+/* Tombol/teks yang memuat ikon tetap rata tengah */
+html .login-submit,
+html .student-reset-primary,
+html .dash-card-foot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html .dash-notice>span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+
+html .dash-notice>span>.cc-ico-l {
+  margin-right: 4px;
+}
+
+html .login-submit>.cc-ico,
+html .student-reset-primary>.cc-ico {
+  margin-left: 2px;
+}
+
+/* Tautan kembali jadi tombol kecil yang jelas */
+html .admin-back,
+html .community-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--cc-line);
+  background: #fff;
+  color: var(--cc-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .18s, border-color .18s;
+}
+
+html .admin-back:hover,
+html .community-back:hover {
+  background: var(--cc-paper);
+  border-color: var(--cc-line-2);
+  color: var(--cc-ink);
+}
+
+html .admin-back>.cc-ico-l,
+html .community-back>.cc-ico-l {
+  margin-right: 6px;
+}
+
+/* Tautan aksi kecil */
+html .admin-card-link,
+html .admin-inline-link,
+html .admin-detail-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cc-primary);
+}
+
+/* Label status terverifikasi */
+html .verified,
+html .unverified {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+}
+
+html .verified>.cc-ico-l {
+  margin-right: 4px;
+}
+
+/* Kotak centang roadmap */
+html .roadmap-check {
+  border-radius: 6px;
+  transition: background .18s, border-color .18s;
+}
+
+html .roadmap-check svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html *,
+  html *::before,
+  html *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

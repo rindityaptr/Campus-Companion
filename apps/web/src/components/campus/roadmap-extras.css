@@ -1,0 +1,846 @@
+/* Detail dan status roadmap mengikuti status bukti yang tersimpan. */
+.roadmap-ring{border:0;position:relative}.roadmap-ring>span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fff}.roadmap-ring.large>span{width:80px;height:80px}.roadmap-semester{display:inline-block;margin-left:7px;background:#e9f2ff;color:#2179ed;border-radius:12px;padding:4px 8px;font-size:9px;vertical-align:middle}.roadmap-check{display:grid;place-items:center;padding:0;background:#fff;cursor:pointer;color:#fff}.roadmap-check:focus-visible{outline:3px solid #93b7ff;outline-offset:3px}.roadmap-file{display:flex!important;align-items:center;gap:4px;width:fit-content;padding:4px 7px;border-radius:4px;background:#e5f8f2;color:#398a76!important;max-width:100%;overflow-wrap:anywhere}.roadmap-rejected{color:#d43d45!important;font-weight:700}.roadmap-advisor b,.roadmap-advisor a{display:block;font-size:12px}.roadmap-advisor a{color:#2179ed;margin-top:4px}.roadmap-advisor p{font-size:11px;margin:9px 0 0}.roadmap-loading{font-size:12px}.roadmap-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;background:#fff;border:0;width:min(480px,calc(100% - 32px));max-height:90dvh;overflow:auto}.roadmap-modal>h2{font-size:18px;color:#0e2c5b;margin:0 28px 12px 0}.roadmap-modal>p{font-size:12px;line-height:1.6}.roadmap-modal .drop-zone input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}.roadmap-modal .drop-zone{position:relative;min-height:100px}.roadmap-modal .upload-box>b{font-size:12px}.roadmap-modal .upload-submit{margin:0}.roadmap-current-file{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;font-size:11px;color:#66819f}.roadmap-current-file>span{display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}.roadmap-current-file button{white-space:nowrap}.roadmap-art{clip-path:none;background:none;width:150px;height:130px;right:0}.roadmap-art:before{content:'';position:absolute;bottom:0;right:10px;width:90px;height:87px;background:repeating-linear-gradient(90deg,#9cbbef 0 9px,#d8e7ff 9px 20px);border:8px solid #c3d7f8;border-bottom:0}.roadmap-art:after{content:'';position:absolute;right:4px;top:26px;width:105px;height:28px;background:#9cbef4;clip-path:polygon(50% 0,100% 100%,0 100%)}.roadmap-art i{position:absolute;bottom:-18px;left:0;width:64px;height:90px;background:#173463;border-radius:50% 50% 0 0;z-index:2}.roadmap-art b{position:absolute;left:15px;bottom:65px;width:34px;height:34px;border-radius:50%;background:#efbe91;z-index:2}.roadmap-art span{position:absolute;left:5px;bottom:88px;width:53px;height:23px;background:#0d264e;clip-path:polygon(50% 0,100% 40%,50% 80%,0 40%);z-index:3}.global-search-wrap{position:relative;width:min(380px,50%)}.global-search-wrap .reference-search{width:100%}.reference-search button{color:#7c91ad;font-size:10px;font-weight:700}.global-results{position:absolute;z-index:35;top:48px;left:0;width:100%;background:#fff;border:1px solid #dce5f3;border-radius:12px;box-shadow:0 12px 28px #1b3b6125;padding:10px}.global-results-title{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;color:#17345c}.global-results>button{width:100%;display:block;text-align:left;border-radius:7px;padding:9px;color:#17345c;overflow-wrap:anywhere}.global-results>button:hover{background:#f0f5ff}.global-results small{display:block;color:#7187a4;margin-bottom:3px}.global-results p{margin:8px;font-size:11px}.community-dialog~button{display:block}.roadmap-group:nth-of-type(4) .roadmap-group-icon{background:#e7dcff;color:#8059ec}.roadmap-group:nth-of-type(4) .roadmap-group-head em{background:#e9e3ff;color:#7751dc}body:has(.community-dialog) .fixed.inset-0.z-50,body:has(.roadmap-modal) .fixed.inset-0.z-50{background:#102d5b80;backdrop-filter:blur(3px)}
+.roadmap-academic-dates{display:flex;gap:16px;flex-wrap:wrap}.roadmap-academic-dates .roadmap-date{min-width:145px}.roadmap-academic-error{font-size:11px;color:#a33b45;margin:0 0 12px}.roadmap-overall-deadline{margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#f1f6ff;color:#173b70;font-size:11px}.roadmap-overall-deadline b,.roadmap-overall-deadline small{display:block;margin-top:3px}.roadmap-overall-deadline b{font-size:13px}@media(max-width:650px){.roadmap-academic-dates{width:100%}.roadmap-academic-dates .roadmap-date{border:0;padding:0}}
+@media(max-width:800px){.global-search-wrap{width:auto;flex:1}.global-search-wrap .reference-search{width:100%}}
+@media(max-width:600px){.roadmap-art{opacity:.2}.roadmap-current-file{align-items:flex-start;flex-direction:column}}
+
+
+/* ======================================
+   HOVER BUTTON UPLOAD ROADMAP
+====================================== */
+
+.roadmap-upload {
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Ketika kursor diarahkan ke tombol */
+.roadmap-upload:hover:not(:disabled) {
+  color: #2179ed !important;
+  background: #eff6ff !important;
+  border: 1px dashed #2179ed !important;
+  box-shadow: 0 2px 7px rgba(33, 121, 237, 0.10);
+}
+
+/* Ikon upload ikut berubah biru */
+.roadmap-upload:hover:not(:disabled) svg {
+  color: #2179ed !important;
+}
+
+/* Efek ketika tombol dipilih menggunakan keyboard */
+.roadmap-upload:focus-visible {
+  outline: 2px solid #2179ed;
+  outline-offset: 3px;
+}
+
+
+/* ======================================
+   PERBAIKAN POSISI POPUP UPLOAD ROADMAP
+====================================== */
+
+.roadmap-modal {
+  position: fixed !important;
+
+  /* Posisi horizontal tetap di tengah */
+  left: 50% !important;
+  right: auto !important;
+
+  /* Batasi area popup sesuai tinggi layar */
+  top: 16px !important;
+  bottom: 16px !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+
+  transform: translateX(-50%) !important;
+
+  width: min(480px, calc(100vw - 32px)) !important;
+  height: fit-content;
+  max-height: calc(100vh - 32px) !important;
+
+  box-sizing: border-box;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 51;
+}
+
+/* Mendukung viewport dinamis browser */
+@supports (height: 100dvh) {
+  .roadmap-modal {
+    max-height: calc(100dvh - 32px) !important;
+  }
+}
+
+/* Tampilan popup pada layar kecil */
+@media (max-width: 600px) {
+  .roadmap-modal {
+    width: calc(100vw - 24px) !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    max-height: calc(100vh - 24px) !important;
+  }
+}
+
+@supports (height: 100dvh) {
+  @media (max-width: 600px) {
+    .roadmap-modal {
+      max-height: calc(100dvh - 24px) !important;
+    }
+  }
+}
+
+
+/* =========================================
+   PERAPIHAN LAYOUT MY ROADMAP
+   Mengikuti desain referensi kedua
+========================================= */
+
+/* Container kategori */
+.roadmap-group {
+  border-radius: 17px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid #dce5f3;
+  background: #ffffff;
+}
+
+/* Header kategori Akademik dan Non-Akademik */
+.roadmap-group-head {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #edf4ff;
+  border: 0;
+  text-align: left;
+}
+
+/* Ikon kategori */
+.roadmap-group-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+/* Informasi kategori */
+.roadmap-group-head > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roadmap-group-head b {
+  font-size: 15px;
+  font-weight: 700;
+  color: #102c56;
+}
+
+.roadmap-group-head small {
+  font-size: 12px;
+  color: #7185a0;
+}
+
+/* Persentase kategori */
+.roadmap-group-head em {
+  margin-left: auto;
+  min-width: 48px;
+  text-align: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Panah kategori */
+.roadmap-group-head > svg:last-child {
+  flex-shrink: 0;
+  transition: transform .2s ease;
+}
+
+.roadmap-group-head[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+/* Baris persyaratan: semua kolom sejajar */
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 72px 125px 78px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px 18px;
+  min-height: 61px;
+  border-top: 1px solid #e0e8f3;
+  box-sizing: border-box;
+}
+
+/* Checkbox */
+.roadmap-check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  justify-self: center;
+}
+
+/* Nama dan deskripsi persyaratan */
+.roadmap-item-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.roadmap-item-copy b {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #102c56;
+  overflow-wrap: anywhere;
+}
+
+.roadmap-item-copy small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #7185a0;
+}
+
+/* Status */
+.roadmap-status {
+  justify-self: center;
+  min-width: 52px;
+  text-align: center;
+  padding: 5px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Tenggat */
+.roadmap-deadline {
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  color: #7185a0;
+}
+
+/* Tombol upload */
+.roadmap-upload {
+  width: 78px;
+  min-height: 38px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  border: 1px dashed #d7e2f1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #7185a0;
+}
+
+/* Hover tombol upload */
+.roadmap-upload:hover:not(:disabled) {
+  color: #2179ed !important;
+  background: #eff6ff !important;
+  border-color: #2179ed !important;
+}
+
+/* Informasi bukti yang telah diunggah */
+.roadmap-file {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Catatan PA */
+.roadmap-item-copy > small:last-child {
+  overflow-wrap: anywhere;
+}
+
+/* Tampilan tablet */
+@media (max-width: 800px) {
+  .roadmap-item {
+    grid-template-columns: 24px minmax(0, 1fr) 68px 78px;
+    gap: 9px;
+  }
+
+  .roadmap-deadline {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .roadmap-upload {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .roadmap-status {
+    grid-column: 3;
+  }
+}
+
+/* Tampilan HP */
+@media (max-width: 520px) {
+  .roadmap-group-head {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .roadmap-group-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .roadmap-group-head b {
+    font-size: 13px;
+  }
+
+  .roadmap-group-head small {
+    font-size: 11px;
+  }
+
+  .roadmap-item {
+    grid-template-columns: 22px minmax(0, 1fr) 72px;
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .roadmap-check {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .roadmap-item-copy {
+    grid-column: 2 / 4;
+  }
+
+  .roadmap-status {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .roadmap-deadline {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .roadmap-upload {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    justify-self: end;
+    width: 72px;
+  }
+}
+
+/* =========================================
+   ANTREAN VERIFIKASI DOSEN PA
+========================================= */
+
+.advisor-verification {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #17345c;
+}
+
+.advisor-verification-heading h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #102c56;
+  margin: 5px 0 8px;
+}
+
+.advisor-verification-heading p {
+  font-size: 14px;
+  color: #7185a0;
+  margin: 0;
+}
+
+.advisor-verification-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.advisor-verification-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 18px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dce5f3;
+  border-radius: 17px;
+  box-shadow: 0 3px 12px rgba(25, 61, 110, .04);
+}
+
+.advisor-stat-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.advisor-stat-icon.blue {
+  color: #2179ed;
+  background: #e7f0ff;
+}
+
+.advisor-stat-icon.green {
+  color: #16a36a;
+  background: #e1f7ed;
+}
+
+.advisor-stat-icon.red {
+  color: #e23b4c;
+  background: #ffe7eb;
+}
+
+.advisor-stat-icon.orange {
+  color: #e99323;
+  background: #fff2e3;
+}
+
+.advisor-verification-stat small {
+  display: block;
+  color: #7185a0;
+  font-size: 12px;
+}
+
+.advisor-verification-stat h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 4px 0;
+  color: #102c56;
+}
+
+.advisor-verification-stat span {
+  font-size: 11px;
+  color: #7185a0;
+}
+
+.advisor-verification-panel {
+  background: #fff;
+  border: 1px solid #dce5f3;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(25, 61, 110, .04);
+}
+
+.advisor-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2179ed;
+}
+
+.advisor-panel-heading h2 {
+  font-size: 20px;
+  font-weight: 750;
+  color: #102c56;
+  margin: 0;
+}
+
+.advisor-panel-description {
+  font-size: 13px;
+  color: #7185a0;
+  line-height: 1.6;
+  margin: 12px 0 18px;
+}
+
+.advisor-requirement-item,
+.advisor-submission-student {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid #e5edf7;
+  background: #fff;
+  text-align: left;
+  color: #17345c;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.advisor-requirement-item:hover,
+.advisor-submission-student:hover {
+  background: #f2f7ff;
+}
+
+.advisor-requirement-icon,
+.advisor-student-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  color: #2179ed;
+  display: grid;
+  place-items: center;
+}
+
+.advisor-requirement-copy,
+.advisor-student-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.advisor-requirement-copy b,
+.advisor-student-copy b {
+  font-size: 14px;
+  font-weight: 700;
+  color: #102c56;
+}
+
+.advisor-requirement-copy small,
+.advisor-student-copy small {
+  font-size: 12px;
+  color: #7185a0;
+}
+
+.advisor-requirement-item>svg:last-child,
+.advisor-submission-student>svg:last-child {
+  color: #17345c;
+  flex-shrink: 0;
+}
+
+.advisor-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2179ed;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 20px;
+}
+
+.advisor-back-button:hover {
+  color: #1558b0;
+}
+
+.advisor-submission-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.advisor-submission-status.approved {
+  background: #e2f7ed;
+  color: #16835a;
+}
+
+.advisor-submission-status.rejected {
+  background: #ffe7eb;
+  color: #d33148;
+}
+
+.advisor-submission-status.waiting {
+  background: #fff3df;
+  color: #b77917;
+}
+
+.advisor-verification-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 45px 20px;
+  text-align: center;
+  color: #7185a0;
+}
+
+.advisor-verification-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.advisor-detail-student {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5edf7;
+}
+
+.advisor-student-avatar.large {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+}
+
+.advisor-detail-student h3 {
+  font-size: 18px;
+  font-weight: 750;
+  color: #102c56;
+  margin: 0 0 5px;
+}
+
+.advisor-detail-student p {
+  font-size: 13px;
+  color: #7185a0;
+  margin: 0;
+}
+
+.advisor-detail-requirement {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  background: #eff5ff;
+  border-radius: 12px;
+}
+
+.advisor-detail-requirement small {
+  font-size: 12px;
+  color: #7185a0;
+}
+
+.advisor-detail-requirement b {
+  font-size: 14px;
+  color: #17345c;
+}
+
+.advisor-detail-document {
+  padding: 20px 0;
+  border-bottom: 1px solid #e5edf7;
+}
+
+.advisor-detail-document h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #102c56;
+}
+
+.advisor-document-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.advisor-document-actions p {
+  font-size: 13px;
+  color: #7185a0;
+  overflow-wrap: anywhere;
+}
+
+.advisor-verification-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.advisor-verification-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #17345c;
+}
+
+.advisor-verification-form select,
+.advisor-verification-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce5f3;
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #17345c;
+  font: inherit;
+}
+
+.advisor-verification-form textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.advisor-verification-form select:focus,
+.advisor-verification-form textarea:focus {
+  outline: 2px solid #c6ddff;
+  border-color: #2179ed;
+}
+
+.advisor-verification-form label small {
+  align-self: flex-end;
+  color: #7185a0;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.advisor-save-verification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+}
+
+.advisor-save-verification:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+  .advisor-verification-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .advisor-verification-heading h1 {
+    font-size: 23px;
+  }
+
+  .advisor-verification-heading p {
+    font-size: 12px;
+  }
+
+  .advisor-verification-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .advisor-verification-stat {
+    padding: 16px;
+  }
+
+  .advisor-verification-panel {
+    padding: 16px;
+  }
+
+  .advisor-panel-heading h2 {
+    font-size: 17px;
+  }
+
+  .advisor-requirement-item,
+  .advisor-submission-student {
+    padding: 13px 8px;
+    gap: 10px;
+  }
+
+  .advisor-requirement-copy b,
+  .advisor-student-copy b {
+    font-size: 12px;
+  }
+
+  .advisor-requirement-copy small,
+  .advisor-student-copy small {
+    font-size: 11px;
+  }
+
+  .advisor-submission-status {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .advisor-document-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .advisor-document-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Preview bukti pengajuan mahasiswa */
+
+.advisor-evidence-preview {
+  width: 100%;
+  min-height: 250px;
+  max-height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  background: #f4f7fc;
+  border: 1px solid #dce5f3;
+  border-radius: 14px;
+  overflow: auto;
+}
+
+.advisor-evidence-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 600px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* ======================================================
+   RAPIKAN BARIS PERSYARATAN (My Roadmap)
+   Status + tenggat ditumpuk rata kiri dalam satu kolom,
+   tombol lebar tetap, semua baris lurus.
+   ====================================================== */
+html body .roadmap-view .roadmap-item{
+  display:grid !important;
+  grid-template-columns:24px minmax(0,1fr) 150px 128px;
+  grid-template-areas:"check copy status action" "check copy deadline action";
+  grid-template-rows:auto auto;
+  column-gap:16px;row-gap:4px;
+  align-items:center;
+  padding:14px 20px;
+}
+html body .roadmap-view .roadmap-check{grid-area:check;align-self:center;justify-self:center;margin:0}
+html body .roadmap-view .roadmap-item-copy{grid-area:copy;align-self:center;min-width:0}
+html body .roadmap-view .roadmap-status{grid-area:status;justify-self:start;align-self:end;margin:0;min-width:0}
+html body .roadmap-view .roadmap-deadline{grid-area:deadline;justify-self:start;align-self:start;text-align:left;margin:0;white-space:nowrap}
+html body .roadmap-view .roadmap-upload{grid-area:action;justify-self:stretch;align-self:center;width:100%;min-width:0;margin:0;display:inline-flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap}
+@media (max-width:700px){
+  html body .roadmap-view .roadmap-item{
+    grid-template-columns:22px minmax(0,1fr) 112px;
+    grid-template-areas:"check copy copy" "check status action" "check deadline action";
+    column-gap:12px;padding:14px;
+  }
+}
+
+/* ======================================================
+   ILUSTRASI BANNER "Persyaratan Kelulusan" (SVG utuh, tidak terpotong)
+   ====================================================== */
+html body .roadmap-hero{min-height:190px}
+html body .roadmap-hero>div:nth-child(2){max-width:calc(100% - 330px)}
+html body .roadmap-art.roadmap-art-svg{position:absolute;right:20px;top:50%;bottom:auto;transform:translateY(-50%);width:220px;height:160px;background:none;clip-path:none;opacity:1;pointer-events:none}
+html body .roadmap-art.roadmap-art-svg:before,html body .roadmap-art.roadmap-art-svg:after{display:none !important;content:none !important}
+html body .roadmap-art.roadmap-art-svg svg{display:block;width:100%;height:100%}
+@media (max-width:900px){html body .roadmap-hero>div:nth-child(2){max-width:calc(100% - 240px)}html body .roadmap-art.roadmap-art-svg{width:150px;height:110px;right:10px}}
+@media (max-width:600px){html body .roadmap-hero>div:nth-child(2){max-width:100%}html body .roadmap-art.roadmap-art-svg{opacity:.18;right:-10px}}

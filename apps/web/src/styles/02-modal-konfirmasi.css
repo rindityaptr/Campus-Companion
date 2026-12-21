@@ -1,0 +1,30 @@
+/* Custom Confirmation Modal — Campus Companion */
+.confirm-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a1f3d66;backdrop-filter:blur(2px);animation:confirm-fade-in .18s ease-out}
+.confirm-overlay.is-closing{animation:confirm-fade-out .16s ease-in forwards}
+.confirm-modal{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:30px 28px 24px;box-shadow:0 24px 60px #0a1f3d33;text-align:center;animation:confirm-pop-in .22s cubic-bezier(.16,1,.3,1)}
+.confirm-modal.is-closing{animation:confirm-pop-out .16s ease-in forwards}
+.confirm-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;flex-shrink:0}
+.confirm-icon.variant-danger{background:#ffe8ec;color:#e23c50}
+.confirm-icon.variant-warning{background:#fff7e7;color:#c79232}
+.confirm-icon.variant-default{background:#e5efff;color:#2179ed}
+.confirm-title{font-size:18px;font-weight:800;letter-spacing:-.4px;color:#09264e;margin:0 0 8px;line-height:1.35}
+.confirm-desc{font-size:13px;line-height:1.7;color:#7186a1;margin:0 0 22px}
+.confirm-actions{display:flex;gap:10px;justify-content:center}
+.confirm-cancel,.confirm-accept{flex:1;min-height:46px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,transform .18s}
+.confirm-cancel{background:#eef3f9;color:#46566b;border:1px solid #dce5f3}
+.confirm-cancel:hover{background:#e4ebf5}
+.confirm-accept{color:#fff;border:0}
+.confirm-accept.variant-danger{background:#e23c50;box-shadow:0 6px 14px #e23c5030}
+.confirm-accept.variant-danger:hover{background:#d12d40}
+.confirm-accept.variant-warning{background:#c79232;box-shadow:0 6px 14px #c7923230}
+.confirm-accept.variant-warning:hover{background:#b68222}
+.confirm-accept.variant-default{background:#116bd9;box-shadow:0 6px 14px #1473d823}
+.confirm-accept.variant-default:hover{background:#075cbe}
+.confirm-cancel:active,.confirm-accept:active{transform:scale(.97)}
+@keyframes confirm-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes confirm-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes confirm-pop-in{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes confirm-pop-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.95)}}
+@media(max-width:480px){.confirm-modal{padding:26px 22px 20px}.confirm-actions{flex-direction:column-reverse}.confirm-cancel,.confirm-accept{width:100%}}
+@media(prefers-reduced-motion:reduce){.confirm-overlay,.confirm-modal{animation:none!important}.confirm-overlay.is-closing,.confirm-modal.is-closing{animation:none!important}}
+

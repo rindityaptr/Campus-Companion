@@ -1,0 +1,336 @@
+.notif-page {
+  max-width: 860px;
+  color: #0b2853
+}
+
+.notif-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap
+}
+
+.notif-heading h1 {
+  margin: 2px 0 4px;
+  font-size: 26px
+}
+
+.notif-heading p {
+  margin: 0;
+  color: #7288a5;
+  font-size: 13px
+}
+
+.notif-mark-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #c8ddfc;
+  background: #fff;
+  color: #2179ed;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer
+}
+
+.notif-mark-all:hover:not(:disabled) {
+  background: #f0f6ff
+}
+
+.notif-mark-all:disabled {
+  opacity: .5;
+  cursor: default
+}
+
+.notif-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px
+}
+
+.notif-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #dce5f3;
+  background: #fff;
+  color: #526d8f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer
+}
+
+.notif-tabs button span {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #eef3fa;
+  color: #526d8f;
+  font-size: 10px;
+  text-align: center
+}
+
+.notif-tabs button.active {
+  background: #2179ed;
+  border-color: #2179ed;
+  color: #fff
+}
+
+.notif-tabs button.active span {
+  background: #ffffff30;
+  color: #fff
+}
+
+.notif-group {
+  margin-bottom: 20px
+}
+
+.notif-group h2 {
+  font-size: 11px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #8194ae;
+  margin: 0 0 8px 4px
+}
+
+.notif-list {
+  background: #fff;
+  border: 1px solid #dce5f3;
+  border-radius: 16px;
+  overflow: hidden
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-bottom: 1px solid #edf1f7;
+  transition: background .15s
+}
+
+.notif-item:last-child {
+  border-bottom: 0
+}
+
+.notif-item.unread {
+  background: #f3f8ff
+}
+
+.notif-item:hover {
+  background: #f7faff
+}
+
+.notif-main {
+  flex: 1;
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 13px 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-width: 0;
+  color: inherit
+}
+
+.notif-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #e9f2ff;
+  color: #2180fc
+}
+
+.notif-item.approved .notif-icon {
+  background: #e6f8ef;
+  color: #08aa6a
+}
+
+.notif-item.rejected .notif-icon {
+  background: #ffeded;
+  color: #e03a3a
+}
+
+.notif-item.revision .notif-icon {
+  background: #fff1e5;
+  color: #ef7c1d
+}
+
+.notif-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0
+}
+
+.notif-copy b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #0b2853
+}
+
+.notif-copy>span {
+  font-size: 12px;
+  color: #526d8f;
+  line-height: 1.5;
+  overflow-wrap: anywhere
+}
+
+.notif-copy small {
+  font-size: 10px;
+  color: #8a9bb2
+}
+
+.notif-item:not(.unread) .notif-copy b {
+  font-weight: 600;
+  color: #36557d
+}
+
+.notif-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2179ed;
+  flex-shrink: 0
+}
+
+.notif-actions {
+  display: flex;
+  gap: 4px;
+  padding-top: 14px;
+  flex-shrink: 0
+}
+
+.notif-actions button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #8194ae;
+  cursor: pointer
+}
+
+.notif-actions button:hover {
+  background: #eef3fa;
+  color: #2179ed
+}
+
+.notif-actions button[aria-label="Hapus notifikasi"]:hover {
+  background: #ffeded;
+  color: #e03a3a
+}
+
+.notif-empty {
+  background: #fff;
+  border: 1px dashed #cfdbec;
+  border-radius: 16px;
+  padding: 44px 20px;
+  text-align: center;
+  color: #7288a5
+}
+
+.notif-empty svg {
+  color: #a9bad1
+}
+
+.notif-empty h3 {
+  margin: 10px 0 4px;
+  color: #0b2853;
+  font-size: 15px
+}
+
+.notif-empty p {
+  margin: 6px 0 0;
+  font-size: 12px
+}
+
+/* Badge angka pada ikon lonceng di topbar */
+.notif-bell {
+  position: relative;
+  display: inline-grid;
+  place-items: center
+}
+
+.notif-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ef3b3b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid #fff;
+  box-sizing: content-box
+}
+
+@media(max-width:600px) {
+  .notif-heading h1 {
+    font-size: 22px
+  }
+
+  .notif-mark-all {
+    width: 100%;
+    justify-content: center
+  }
+
+  .notif-actions {
+    padding-top: 10px
+  }
+}
+
+/* ===== Tema krem & navy (menyamakan dengan halaman lain) ===== */
+html .notif-page{color:#1b2333}
+html .notif-heading p{color:#6b6457}
+html .notif-mark-all{border:1px solid #d9d3c6;background:#fff;color:#1b2333}
+html .notif-mark-all:hover:not(:disabled){background:#f6f4ef}
+html .notif-mark-all:disabled{opacity:.45}
+html .notif-tabs{display:inline-flex;gap:4px;padding:4px;background:#eeeae2;border-radius:10px}
+html .notif-tabs button{border:0;background:transparent;color:#6b6457;border-radius:8px}
+html .notif-tabs button:hover{color:#1b2333}
+html .notif-tabs button span{background:#e6e1d7;color:#6b6457}
+html .notif-tabs button.active{background:#fff;color:#1b2333;box-shadow:0 1px 3px #1b233322}
+html .notif-tabs button.active span{background:#1b2333;color:#fff}
+html .notif-group h2{color:#8f877a}
+html .notif-list{border-color:#e6e1d7}
+html .notif-item{border-bottom-color:#efebe3}
+html .notif-item:hover{background:#fbfaf7}
+html .notif-item.unread{background:#fbf2e3}
+html .notif-dot{background:#d48a2c}
+html .notif-copy b{color:#1b2333}
+html .notif-item:not(.unread) .notif-copy b{color:#34405a}
+html .notif-copy>span{color:#6b6457}
+html .notif-copy small{color:#8f877a}
+html .notif-icon{background:#edf0f6;color:#2f528f}
+html .notif-item.approved .notif-icon{background:#e9f4ec;color:#2f7d4a}
+html .notif-item.rejected .notif-icon{background:#f8e9e7;color:#b4483c}
+html .notif-item.revision .notif-icon,html .notif-item.requirement .notif-icon{background:#fbf2e3;color:#d48a2c}
+html .notif-item.comment .notif-icon,html .notif-item.reply .notif-icon{background:#edf0f6;color:#2f528f}
+html .notif-actions button{color:#8f877a}
+html .notif-actions button:hover{background:#f6f4ef;color:#1b2333}
+html .notif-actions button[aria-label="Hapus notifikasi"]:hover{background:#f8e9e7;color:#b4483c}
+html .notif-empty{border-color:#d9d3c6;color:#8f877a}
+html .notif-empty svg{color:#c9c1b2}
+html .notif-empty h3{color:#1b2333}

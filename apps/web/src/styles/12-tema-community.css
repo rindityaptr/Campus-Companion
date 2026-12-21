@@ -1,0 +1,135 @@
+/* ==========================================================================
+   COMMUNITY
+   ========================================================================== */
+html .community-view { color: #1b2333; }
+html .community-heading h1 { color: #1b2333; font-size: 30px; }
+html .community-heading p { color: #6b6457; font-size: 14px; }
+
+html .community-search {
+  border: 1px solid #e6e1d7;
+  border-radius: 10px;
+  color: #8f877a;
+  background: #fff;
+}
+html .community-search:focus-within { border-color: #2f528f; box-shadow: 0 0 0 3px rgba(47, 82, 143, .12); }
+html .community-search input { font-size: 14px; background: transparent; }
+html .community-search input:focus { box-shadow: none; }
+
+html .community-primary,
+html .community-secondary { border-radius: 10px; font-size: 13px; font-weight: 600; }
+html .community-primary { background: #1b2333; color: #fff; box-shadow: none; }
+html .community-primary:hover { background: #2a3448; }
+html .community-secondary { border: 1px solid #d9d3c6; color: #34405a; background: #fff; }
+html .community-secondary:hover { background: #f6f4ef; }
+
+/* Tab Semua / Diskusi / Event */
+html .community-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #efebe3;
+  border: 1px solid #e6e1d7;
+  border-radius: 11px;
+}
+html .community-tabs button { color: #6b6457; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 8px 16px; }
+html .community-tabs button:hover { color: #1b2333; }
+html .community-tabs button.selected {
+  background: #fff;
+  color: #1b2333;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .1), 0 0 0 1px #e6e1d7;
+}
+
+/* Kartu postingan */
+html .community-card,
+html .community-event-card,
+html .community-upcoming,
+html .community-empty,
+html .community-detail-post,
+html .community-detail-page .community-comments,
+html .community-admin-reports {
+  background: #fff;
+  border: 1px solid #e6e1d7;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+html .community-card { padding: 22px; transition: border-color .18s; }
+html .community-card:hover { border-color: #d9d3c6; }
+html .community-avatar { background: #e9e3d6; color: #34405a; }
+html .community-author b { font-size: 14px; color: #1b2333; }
+html .community-author small { font-size: 12px; color: #8f877a; }
+html .community-card-content h3,
+html .community-detail h3,
+html .community-detail-post h3,
+html .community-event-card .community-card-text h3 { font-size: 17px; color: #1b2333; }
+html .community-card-content p,
+html .community-detail-body,
+html .community-event-card .community-card-text p { color: #34405a; font-size: 14px; line-height: 1.7; }
+html .community-image-button { border-radius: 10px; }
+
+html .event-meta,
+html .community-event-card .event-meta { color: #34405a; font-size: 13px; }
+html .event-meta svg,
+html .community-event-card .event-meta svg { color: #b0701f; }
+html .event-status { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #f3f0e8; }
+html .event-status-upcoming { color: #2f528f; background: #edf0f6; }
+html .event-status-ongoing { color: #2c7046; background: #edf6ef; }
+html .event-status-today { color: #8a5a17; background: #fbf2e3; }
+html .event-status-finished { color: #8f877a; }
+
+html .community-card-footer,
+html .community-event-card .community-card-footer { border-top-color: #f0ece4; }
+html .community-card-footer button { color: #34405a; font-size: 13px; border-radius: 8px; padding: 6px 8px; margin: -6px -8px; }
+html .community-card-footer button:hover { background: #f6f4ef; color: #1b2333; }
+html .community-report-button { color: #8f877a; font-size: 12px; }
+html .community-report-button:hover { color: #9d3b30; }
+html .community-delete { color: #b4ab9b; }
+html .community-delete:hover { color: #9d3b30; }
+
+/* Event mendatang (kolom kanan) */
+html .community-upcoming { padding: 22px; }
+html .community-upcoming h2 { font-size: 16px; color: #1b2333; }
+html .community-upcoming p { font-size: 13px; color: #8f877a; }
+html .upcoming-event { border-top-color: #f0ece4; padding: 12px 6px; border-radius: 8px; }
+html .upcoming-event:hover { background: #fbfaf7; }
+html .upcoming-event > span:first-child { background: #fbf2e3; color: #a8661a; border-radius: 9px; }
+html .upcoming-event b { font-size: 14px; color: #1b2333; }
+html .upcoming-event small { font-size: 12px; color: #8f877a; }
+html .community-empty { color: #8f877a; font-size: 14px; }
+
+/* Jendela buat postingan / laporan */
+html .community-dialog { border-radius: 16px; box-shadow: 0 24px 60px rgba(27, 35, 51, .22); color: #1b2333; }
+html .community-dialog > h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px; color: #1b2333; }
+html .community-dialog label { font-size: 13px; color: #1b2333; }
+html .community-dialog input:not([type=file]),
+html .community-dialog textarea { font-size: 14px; border-color: #d9d3c6; }
+html .community-dialog .community-type label { border-color: #d9d3c6; font-size: 13px; }
+html .community-dialog .community-type label.selected { border-color: #1b2333; background: #f6f4ef; color: #1b2333; }
+html .community-dialog .community-type input[type=radio] { accent-color: #1b2333; }
+html .community-drop { border: 2px dashed #d9d3c6; background: #fbfaf7; color: #34405a; }
+html .community-drop:hover { border-color: #2f528f; background: #f6f4ef; }
+html .community-drop b { font-size: 13px; }
+html .community-report-dialog .report-reasons label { border-color: #e6e1d7; color: #1b2333; font-size: 13px; }
+html .community-report-dialog .report-reasons label:has(input:checked) { background: #fbecea; border-color: #e0a79f; }
+html .community-report-dialog .report-reasons input[type=radio] { accent-color: #9d3b30; }
+html .community-report-dialog .report-submit { background: #9d3b30; }
+html .community-report-dialog .report-submit:hover { background: #82302a; }
+
+/* Komentar & balasan */
+html .community-comments h3 { font-size: 17px; color: #1b2333; }
+html .community-comment-form { border-bottom-color: #f0ece4; }
+html .community-comment { border-bottom-color: #f0ece4; }
+html .community-comment-meta b { font-size: 14px; color: #1b2333; }
+html .community-comment-meta small { font-size: 12px; color: #8f877a; }
+html .community-comment p { font-size: 14px; color: #34405a; line-height: 1.6; }
+html .community-comment-actions button,
+html .community-comment-actions .community-report-button { color: #8f877a; font-size: 12px; }
+html .community-comment-actions button:hover { color: #1b2333; }
+html .community-thread { border-bottom-color: #f0ece4; }
+html .community-thread-children { border-left-color: #e6e1d7; }
+html .community-reply-recipient { color: #b0701f; font-size: 12px; }
+html .community-reply-form { background: #fbfaf7; border-color: #e6e1d7; }
+html .community-reply-heading { color: #8f877a; font-size: 12px; }
+html .community-reply-heading b { color: #1b2333; }
+html .community-reply-form textarea { border-color: #d9d3c6; font-size: 14px; }
+html .community-reply-form textarea:focus { border-color: #2f528f; box-shadow: 0 0 0 3px rgba(47, 82, 143, .14); }
+

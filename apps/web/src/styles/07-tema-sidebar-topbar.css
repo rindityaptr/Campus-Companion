@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Kerangka aplikasi: sidebar & topbar
+   ========================================================================== */
+html .reference-shell,
+html .admin-shell {
+  background: var(--cc-paper);
+  color: var(--cc-ink);
+}
+
+html .reference-shell .sidebar,
+html .admin-shell .sidebar {
+  background: #fbfaf7;
+  color: var(--cc-ink);
+  border-right: 1px solid var(--cc-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html .reference-shell .brand,
+html .admin-shell .brand {
+  color: var(--cc-ink);
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+
+html .reference-shell .brand-icon,
+html .admin-shell .brand-icon {
+  background: var(--cc-ink);
+  color: #f6d7a4;
+  border-radius: 10px;
+}
+
+html .reference-shell .nav-item,
+html .admin-shell .nav-item {
+  position: relative;
+  color: var(--cc-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+html .reference-shell .nav-item svg,
+html .admin-shell .nav-item svg {
+  color: #8d8576;
+  flex-shrink: 0;
+  transition: color .18s;
+}
+
+html .reference-shell .nav-item:hover,
+html .admin-shell .nav-item:hover {
+  background: var(--cc-paper-2);
+  color: var(--cc-ink);
+}
+
+html .reference-shell .nav-item:hover svg,
+html .admin-shell .nav-item:hover svg {
+  color: var(--cc-ink);
+}
+
+html .reference-shell .nav-item.active,
+html .admin-shell .nav-item.active {
+  background: #fff;
+  color: var(--cc-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--cc-line), 0 1px 3px rgba(27, 35, 51, .06);
+}
+
+html .reference-shell .nav-item.active svg,
+html .admin-shell .nav-item.active svg {
+  color: var(--cc-primary);
+}
+
+html .reference-shell .nav-item.active::before,
+html .admin-shell .nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--cc-accent);
+}
+
+/* Kartu kutipan di bawah sidebar */
+html .reference-mountain,
+html .admin-shell .reference-mountain {
+  background: var(--cc-paper-2);
+  color: var(--cc-ink-2);
+  border: 1px solid var(--cc-line);
+  border-radius: 12px;
+  font-family: var(--cc-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+html .reference-mountain i {
+  background: #d6cdbb;
+}
+
+html .reference-mountain b {
+  background: #c4b8a1;
+}
+
+html .reference-mountain em {
+  border-left-color: var(--cc-ink-2);
+}
+
+html .reference-mountain em::after {
+  border-top-color: var(--cc-accent);
+}
+
+html .logout-link {
+  color: var(--cc-danger);
+  font-size: 14px;
+  border-radius: 9px;
+}
+
+html .logout-link:hover {
+  background: #f8ebe8;
+}
+
+/* Topbar */
+html .reference-shell .topbar,
+html .admin-shell .topbar {
+  background: transparent;
+}
+
+html .reference-search {
+  background: #fff;
+  border: 1px solid var(--cc-line);
+  border-radius: 10px;
+  color: var(--cc-soft);
+  transition: border-color .18s, box-shadow .18s;
+}
+
+html .reference-search:focus-within {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 3px rgba(47, 82, 143, .12);
+}
+
+html .reference-search input {
+  font-size: 14px;
+  background: transparent;
+}
+
+html .reference-search input:focus {
+  box-shadow: none;
+}
+
+html .reference-shell .top-actions,
+html .admin-shell .top-actions {
+  color: var(--cc-ink-2);
+}
+
+html .top-actions>a:not(.account-link) {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+html .top-actions>a:not(.account-link):hover {
+  background: var(--cc-paper-2);
+}
+
+html .account-link {
+  border-left-color: var(--cc-line);
+}
+
+html .account-link strong {
+  font-size: 14px;
+  color: var(--cc-ink);
+}
+
+html .account-link small {
+  font-size: 12px;
+}
+
+html .avatar {
+  background: #e9e3d6;
+  color: var(--cc-ink-2);
+}
+
+/* Mobile drawer */
+@media (max-width: 800px) {
+
+  html .reference-shell .sidebar.open,
+  html .admin-shell .sidebar.open {
+    box-shadow: 12px 0 40px rgba(27, 35, 51, .14);
+  }
+
+  html .mobile-menu {
+    color: var(--cc-ink);
+    padding: 8px;
+    border-radius: 9px;
+  }
+
+  html .mobile-menu:hover {
+    background: var(--cc-paper-2);
+  }
+}
+

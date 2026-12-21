@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Campus Companion — lapisan tampilan (visual refresh)
+   Hanya mengatur tampilan. Tidak ada class, struktur, atau logika yang diubah.
+   Semua selector diawali `html` agar selalu menang atas stylesheet komponen,
+   apa pun urutan pemuatannya.
+   ========================================================================== */
+
+:root {
+  --cc-paper: #f6f4ef;
+  --cc-paper-2: #efebe3;
+  --cc-surface: #ffffff;
+  --cc-ink: #1b2333;
+  --cc-ink-2: #34405a;
+  --cc-muted: #6b6457;
+  --cc-soft: #8f877a;
+  --cc-line: #e6e1d7;
+  --cc-line-2: #d9d3c6;
+  --cc-primary: #2f528f;
+  --cc-primary-d: #243f70;
+  --cc-tint: #edf0f6;
+  --cc-accent: #d48a2c;
+  --cc-accent-tint: #fbf2e3;
+  --cc-danger: #b4483c;
+  --cc-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --cc-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cc-radius: 12px;
+  --cc-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+
+/* ---------- Dasar ---------- */
+html body {
+  font-family: var(--cc-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cc-ink);
+  background: var(--cc-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html body:has(.auth-layout),
+html body:has(.auth-loading),
+html body:has(.login-page),
+html .auth-loading {
+  background: var(--cc-paper);
+}
+
+html h1 {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  font-variation-settings: 'opsz' 72;
+}
+
+html h2 {
+  letter-spacing: -.01em;
+}
+
+html p {
+  color: var(--cc-muted);
+}
+
+html small {
+  color: var(--cc-soft);
+}
+
+html ::selection {
+  background: #f3dcb6;
+  color: var(--cc-ink);
+}
+
+html a:focus-visible,
+html button:focus-visible,
+html input:focus-visible,
+html select:focus-visible,
+html textarea:focus-visible {
+  outline: 2px solid var(--cc-primary);
+  outline-offset: 2px;
+}
+
+/* Label kecil berhuruf kapital: dibuat lebih tenang dan terbaca */
+html .eyebrow,
+html .auth-story-eyebrow,
+html .advisor-dash-role,
+html .banner-label,
+html .tip-label,
+html .workspace-label {
+  letter-spacing: .08em;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html .eyebrow,
+html .auth-card .eyebrow {
+  color: #b0701f;
+}
+
+/* ---------- Form ---------- */
+html input,
+html textarea,
+html select {
+  border-color: var(--cc-line-2);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--cc-ink);
+}
+
+html input::placeholder,
+html textarea::placeholder {
+  color: #a39b8d;
+}
+
+html input:hover,
+html textarea:hover,
+html select:hover {
+  border-color: #c9c1b1;
+}
+
+html input:focus,
+html textarea:focus,
+html select:focus {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 3px rgba(47, 82, 143, .14);
+}
+
+html input[type='checkbox'],
+html input[type='radio'] {
+  accent-color: var(--cc-primary);
+}
+
+/* ---------- Tombol ---------- */
+html .button {
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html .primary,
+html .button.primary {
+  background: var(--cc-primary);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 1px 2px rgba(27, 35, 51, .18);
+}
+
+html .primary:hover,
+html .button.primary:hover {
+  background: var(--cc-primary-d);
+}
+
+html .light {
+  background: var(--cc-tint);
+  color: var(--cc-primary);
+  border-color: #d9e0ec;
+}
+
+html .text-button {
+  color: var(--cc-primary);
+}
+
+html button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Notifikasi status ---------- */
+html .error {
+  background: #fbecea;
+  color: #9d3b30;
+  border: 1px solid #f1d2cd;
+  border-radius: 9px;
+}
+
+html .success {
+  background: #edf6ef;
+  color: #2c7046;
+  border: 1px solid #cfe6d6;
+  border-radius: 9px;
+}
+

@@ -1,0 +1,107 @@
+/* ==========================================================================
+   PROFILE
+   ========================================================================== */
+html .profile-view { color: #1b2333; }
+html .profile-hero {
+  border: 1px solid #e6e1d7;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+html .profile-cover {
+  background: #1b2333;
+  border-radius: 15px 15px 0 0;
+}
+html .profile-cover::after {
+  width: 220px; height: 220px;
+  right: -40px; top: -90px;
+  background: none;
+  border: 30px solid rgba(242, 184, 96, .18);
+}
+html .profile-avatar { background: #e9e3d6; color: #34405a; border-color: #fff; box-shadow: 0 6px 16px rgba(27, 35, 51, .16); }
+html .profile-camera { background: #1b2333; }
+html .profile-camera:hover { background: #2f528f; }
+html .profile-identity h1 { font-size: 28px; color: #1b2333; }
+html .profile-identity p { font-size: 14px; color: #6b6457; }
+html .profile-pills span {
+  background: #f6f4ef;
+  border-color: #e6e1d7;
+  color: #34405a;
+  font-size: 12px;
+  padding: 5px 11px;
+}
+html .profile-pills svg { color: #8f877a; }
+html .profile-pills .verified { background: #edf6ef; border-color: #cfe6d6; color: #2c7046; }
+html .profile-pills .verified svg { color: #2c7046; }
+html .profile-pills .unverified { background: #fbf2e3; border-color: #efd7ae; color: #8a5a17; }
+
+html .profile-stat,
+html .profile-panel {
+  background: #fff;
+  border: 1px solid #e6e1d7;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .04), 0 4px 14px rgba(27, 35, 51, .04);
+}
+html .profile-stat strong { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; color: #1b2333; }
+html .profile-stat small { font-size: 12px; color: #8f877a; }
+html .profile-stat-track { background: #eeebe4; }
+html .profile-stat-track i { background: #2f528f; }
+html .profile-stat-icon.mint { background: #edf6ef; color: #2c7046; }
+html .profile-stat-icon.sky { background: #edf0f6; color: #2f528f; }
+html .profile-stat-icon.violet { background: #f3f0e8; color: #34405a; }
+html .profile-stat-icon.peach { background: #fbf2e3; color: #a8661a; }
+
+html .profile-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #efebe3;
+  border: 1px solid #e6e1d7;
+  border-radius: 11px;
+}
+html .profile-tabs button { color: #6b6457; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 8px 16px; }
+html .profile-tabs button:hover { color: #1b2333; }
+html .profile-tabs button.active {
+  background: #fff;
+  color: #1b2333;
+  box-shadow: 0 1px 2px rgba(27, 35, 51, .1), 0 0 0 1px #e6e1d7;
+}
+
+html .profile-panel h2 { font-size: 17px; color: #1b2333; }
+html .profile-panel > p { font-size: 13px; color: #8f877a; }
+html .profile-panel .profile-bio { color: #34405a; font-size: 14px; line-height: 1.7; }
+html .empty-bio button,
+html .profile-empty a { color: #2f528f; }
+html .profile-facts { border-top-color: #f0ece4; }
+html .profile-facts > div { border-bottom-color: #f0ece4; }
+html .profile-facts svg { color: #b0701f; }
+html .profile-facts small { font-size: 11px; color: #8f877a; text-transform: uppercase; letter-spacing: .06em; }
+html .profile-facts b { font-size: 14px; color: #1b2333; }
+html .profile-activity-row,
+html .profile-history-row { border-top-color: #f0ece4; }
+html .profile-activity-row > span { background: #fbf2e3; color: #a8661a; }
+html .profile-activity-row b { font-size: 14px; color: #1b2333; }
+html .profile-activity-row p { font-size: 13px; color: #34405a; }
+html .profile-activity-row small { font-size: 12px; }
+html .profile-history-row { font-size: 13px; color: #34405a; }
+html .profile-panel .profile-schedule { font-size: 13px; color: #6b6457; }
+
+html .profile-form-panel label { font-size: 13px; color: #1b2333; }
+html .profile-form-panel input[readonly] { background: #f6f4ef; color: #8f877a; }
+html .profile-form-hint { font-size: 12px; color: #8f877a; }
+html .profile-form-photo { background: #fbfaf7; border-color: #e6e1d7; color: #34405a; font-size: 13px; }
+html .profile-form-photo .profile-photo-select { color: #1b2333; border-color: #d9d3c6; }
+html .profile-primary { background: #1b2333; font-size: 14px; font-weight: 600; border-radius: 10px; }
+html .profile-primary:hover { background: #2a3448; }
+
+@media (max-width: 650px) {
+  html .profile-identity h1 { font-size: 23px; }
+  html .chat-messages { height: 360px; }
+  html .message { max-width: 92%; }
+}
+@media (max-width: 480px) {
+  html .community-tabs,
+  html .profile-tabs { display: flex; width: 100%; }
+  html .community-tabs button,
+  html .profile-tabs button { flex: 1; padding: 8px 6px; }
+}
+

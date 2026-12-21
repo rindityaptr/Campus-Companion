@@ -1,0 +1,19 @@
+import { type ReactNode } from 'react';
+import { GraduationCap, Home, Route, Sparkles, Users, Bell, Settings, LogOut, Menu, BookOpen, UserRound, BarChart3, Flag } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useAuth } from '@/hooks/use-auth';
+import { useDisclosure } from '@/hooks/use-disclosure';
+import { GlobalSearch } from '@/components/campus/global-search';
+import { AccountAvatar } from '@/components/campus/account-avatar';
+import { useUnreadNotifications } from '@/components/campus/notifications';
+import '@/components/campus/notifications.css';
+import '@/components/campus/roadmap-extras.css';
+import '@/components/campus/search.css';
+import '@/components/campus/admin.css';
+
+export function CampusShell({children}:{children:ReactNode}) {
+ const auth=useAuth(); const navigate=useNavigate(); const [params]=useSearchParams(); const page=params.get('tab')||'dashboard'; const menu=useDisclosure(); const role=auth.user?.role||'mahasiswa'; const unread=useUnreadNotifications(!!auth.user);
+  const links = role === 'mahasiswa' ? [['dashboard', 'Home', Home], ['roadmap', 'My Roadmap', Route], ['community', 'Community', Users], ['advisor', 'AI Advisor', Sparkles], ['profile', 'Profile', UserRound]] : role === 'dosen' ? [['dashboard', 'Dashboard', Home], ['students', 'Mahasiswa Bimbingan', Users], ['roadmap','Antrean Verifikasi',Route],['profile','Profile',UserRound]]:[['dashboard','Dashboard',Home],['manage','Kelola Roadmap',Route],['students','Data Mahasiswa',Users],['lecturers','Dosen PA',UserRound],['reports','Laporan',BarChart3],['community','Moderasi Community',Flag],['knowledge','Basis Pengetahuan',BookOpen],['ai-admin','Admin AI',Sparkles],['settings','Pengaturan',Settings]];
+ const searchMenus=links.map(([id,label])=>({id:String(id),label:String(label)})).concat([{id:'notifications',label:'Notifikasi'}]);
+ return <div className={`app-shell reference-shell${role==='admin'?' admin-shell':''}`}>{menu.isOpen&&<button className="admin-menu-overlay" aria-label="Tutup navigasi" onClick={menu.close}/>}<aside {...menu.panelProps} className={menu.isOpen?'sidebar open':'sidebar'}><div className="brand"><span className="brand-icon"><GraduationCap size={21}/></span><span>Campus<span className="brand-second">Companion</span></span></div><nav>{links.map(([id,label,Icon])=>{const I=Icon as typeof Home;return <Link onClick={menu.close} key={String(id)} className={(page===id||(page==='student-accounts'&&id==='students'))?'nav-item active':'nav-item'} to={`/?tab=${id}`}><I size={19}/>{String(label)}</Link>})}</nav><div className="sidebar-bottom"><div className="reference-mountain"><span>{role==='admin'?<>Manage today,<br/>build tomorrow.</>:<>Small steps<br/>today, big dreams<br/>tomorrow.</>}</span><i/><b/><em/></div><button className="logout-link" onClick={()=>{auth.logout();navigate('/login',{replace:true})}}><LogOut size={18}/> Logout</button></div></aside><div className="app-body"><header className="topbar"><button className="mobile-menu" {...menu.triggerProps} aria-label="Buka navigasi"><Menu size={22}/></button><GlobalSearch role={role} menus={searchMenus}/><div className="top-actions"><Link to="/?tab=notifications" aria-label={unread?`Notifikasi, ${unread} belum dibaca`:'Notifikasi'} className="notif-bell"><Bell size={20}/>{unread>0&&<span className="notif-badge">{unread>9?'9+':unread}</span>}</Link><Link to={role==='admin'?'/?tab=dashboard':'/?tab=profile'} className="account-link"><AccountAvatar user={auth.user}/><span><strong>{auth.user?.name||'Pengguna'}</strong><small>{role==='mahasiswa'?'Student':role==='dosen'?'Dosen PA':'Administrator'}</small></span></Link></div></header><main className="main-content">{children}</main></div></div>;
+}

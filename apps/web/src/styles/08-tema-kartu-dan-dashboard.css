@@ -1,0 +1,473 @@
+/* ==========================================================================
+   Kartu & panel (berlaku di seluruh halaman)
+   ========================================================================== */
+html .dash-card,
+html .panel,
+html .stat-card,
+html .advisor-dash-panel,
+html .advisor-dash-stat {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-radius);
+  box-shadow: var(--cc-shadow);
+}
+
+html .dash-card-head h2,
+html .panel-heading h2,
+html .advisor-dash-panel-heading h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cc-ink);
+}
+
+html .dash-card-head h2 svg,
+html .advisor-dash-panel-heading h2 svg {
+  color: var(--cc-accent);
+}
+
+html .dash-card-head a,
+html .dash-card-foot a,
+html .panel-heading a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cc-primary);
+}
+
+html .dash-card-head a:hover,
+html .dash-card-foot a:hover,
+html .panel-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Dashboard mahasiswa
+   ========================================================================== */
+html .dash-hero-row {
+  gap: 16px;
+}
+
+/* Sambutan: kartu terang yang tenang, bukan banner gradien */
+html .dash-welcome {
+  background: #fffdf8;
+  color: var(--cc-ink);
+  border: 1px solid var(--cc-line);
+  border-radius: 16px;
+  padding: 30px 32px;
+  box-shadow: var(--cc-shadow);
+}
+
+html .dash-welcome::after {
+  width: 170px;
+  height: 170px;
+  right: -70px;
+  top: -70px;
+  bottom: auto;
+  background: none;
+  border: 26px solid #f4ead6;
+  border-radius: 50%;
+}
+
+html .dash-welcome h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--cc-ink);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+html .dash-welcome h1>span {
+  display: none;
+}
+
+html .dash-welcome p {
+  color: var(--cc-muted);
+  font-size: 15px;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+html .dash-pills {
+  position: relative;
+  z-index: 1;
+}
+
+html .dash-pills span {
+  background: var(--cc-paper-2);
+  color: var(--cc-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+html .dash-hero-links {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+}
+
+html .dash-hero-links a {
+  background: #fff;
+  color: var(--cc-ink);
+  border: 1px solid var(--cc-line-2);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+html .dash-hero-links a:hover {
+  background: var(--cc-paper);
+  border-color: #c6bca8;
+}
+
+html .dash-hero-links a:first-child {
+  background: var(--cc-ink);
+  color: #fff;
+  border-color: var(--cc-ink);
+}
+
+html .dash-hero-links a:first-child:hover {
+  background: #2a3448;
+}
+
+/* Hitung mundur: kartu gelap dengan angka besar */
+html .dash-countdown {
+  background: var(--cc-ink);
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-end;
+  padding: 26px 28px;
+}
+
+html .dash-countdown small {
+  color: #b8bdc8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html .dash-countdown strong {
+  font-family: var(--cc-serif);
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1;
+  color: #f2b860;
+  margin: 10px 0 6px;
+  letter-spacing: -.03em;
+}
+
+html .dash-countdown span {
+  color: #e6e8ec;
+  font-size: 14px;
+}
+
+html .dash-countdown p {
+  color: #b8bdc8;
+  font-size: 13px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  width: 100%;
+}
+
+html .dash-notice {
+  background: var(--cc-accent-tint);
+  border: 1px solid #efd7ae;
+  color: #7a4f12;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+html .dash-notice a {
+  background: #fff;
+  border-color: #e7c991;
+  color: #7a4f12;
+  font-size: 13px;
+}
+
+html .dash-notice a:hover {
+  background: #fff8ec;
+}
+
+html .dash-grid,
+html .dash-bottom-grid {
+  gap: 16px;
+  margin-top: 16px;
+}
+
+html .dash-card {
+  padding: 22px;
+}
+
+html .progress-ring span {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--cc-ink);
+}
+
+html .dash-progress p {
+  font-size: 14px;
+  color: var(--cc-muted);
+}
+
+html .dash-progress p b {
+  color: var(--cc-ink);
+}
+
+html .dash-categories>div>div:first-child {
+  font-size: 13px;
+  color: var(--cc-ink-2);
+}
+
+html .dash-track {
+  height: 6px;
+  background: #eeebe4;
+}
+
+html .dash-track span {
+  background: var(--cc-primary);
+  border-radius: 6px;
+}
+
+html .dash-focus {
+  margin: 0 -10px 6px;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  transition: background .18s;
+}
+
+html .dash-focus:hover {
+  background: var(--cc-paper);
+}
+
+html .dash-focus>span {
+  background: var(--cc-accent-tint);
+  color: #a8661a;
+  border-radius: 9px;
+}
+
+html .dash-focus b {
+  font-size: 14px;
+  color: var(--cc-ink);
+}
+
+html .dash-focus small {
+  font-size: 12px;
+  color: var(--cc-soft);
+}
+
+html .dash-advice {
+  background: #f3f0e8;
+  border-color: var(--cc-line);
+}
+
+html .dash-advice-body>span {
+  background: var(--cc-ink);
+  color: #f2b860;
+}
+
+html .dash-advice-body p {
+  color: var(--cc-ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+html .dash-card-foot {
+  border-top-color: #e2dccf;
+}
+
+html .dash-card-foot button {
+  background: #fff;
+  border: 1px solid var(--cc-line-2);
+  color: var(--cc-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+
+html .dash-card-foot button:hover {
+  background: var(--cc-paper);
+}
+
+html .dash-post {
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border-bottom: 0;
+  transition: background .18s;
+}
+
+html .dash-post+.dash-post {
+  border-top: 1px solid #f0ece4;
+}
+
+html .dash-post:hover {
+  background: var(--cc-paper);
+}
+
+html .dash-post b {
+  font-size: 13px;
+  color: var(--cc-ink);
+  margin-right: 8px;
+}
+
+html .dash-post small {
+  font-size: 12px;
+}
+
+html .dash-post p {
+  font-size: 14px;
+  color: var(--cc-ink-2);
+  margin-top: 3px;
+}
+
+html .dash-post>svg {
+  color: #b4ab9b;
+  flex-shrink: 0;
+}
+
+html .dash-upcoming-event {
+  border-top-color: #f0ece4;
+}
+
+html .dash-upcoming-icon {
+  background: var(--cc-tint);
+  color: var(--cc-primary);
+}
+
+html .dash-upcoming-info b {
+  font-size: 14px;
+  color: var(--cc-ink);
+}
+
+html .dash-upcoming-info small {
+  font-size: 12px;
+  color: var(--cc-soft);
+}
+
+html .dash-upcoming-location svg {
+  color: var(--cc-accent);
+}
+
+html .dash-upcoming-event:hover .dash-upcoming-info b {
+  color: var(--cc-primary);
+}
+
+html .dash-empty,
+html .dash-schedule {
+  font-size: 14px;
+  color: var(--cc-soft);
+}
+
+html .dash-staff-summary strong {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  color: var(--cc-ink);
+  font-size: 44px;
+}
+
+html .dash-staff-summary a {
+  color: var(--cc-primary);
+}
+
+/* ==========================================================================
+   Dashboard dosen PA
+   ========================================================================== */
+html .advisor-dash-hero {
+  background: #fffdf8;
+  color: var(--cc-ink);
+  border: 1px solid var(--cc-line);
+  border-radius: 16px;
+  box-shadow: var(--cc-shadow);
+}
+
+html .advisor-dash-hero::after {
+  background: none;
+  border: 30px solid #f4ead6;
+  right: -60px;
+  top: auto;
+  bottom: -120px;
+}
+
+html .advisor-dash-role {
+  color: var(--cc-accent);
+}
+
+html .advisor-dash-hero h1 {
+  color: var(--cc-ink);
+  font-size: 32px;
+}
+
+html .advisor-dash-hero p {
+  color: var(--cc-muted);
+  font-size: 15px;
+}
+
+html .advisor-dash-badge {
+  background: var(--cc-paper-2);
+  color: var(--cc-ink-2);
+  font-size: 12px;
+}
+
+html .advisor-dash-links a {
+  background: #fff;
+  color: var(--cc-ink);
+  border: 1px solid var(--cc-line-2);
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+html .advisor-dash-links a:hover {
+  background: var(--cc-paper);
+}
+
+html .advisor-dash-links a.active {
+  background: var(--cc-ink);
+  color: #fff;
+  border-color: var(--cc-ink);
+}
+
+html .advisor-dash-hero-art {
+  color: var(--cc-primary);
+}
+
+html .advisor-dash-hero-art svg:first-child {
+  background: var(--cc-paper-2);
+  color: var(--cc-ink-2);
+}
+
+html .advisor-dash-hero-art svg:nth-child(2) {
+  color: var(--cc-accent);
+}
+
+html .advisor-dash-stat strong,
+html .advisor-dash-donut strong {
+  font-family: var(--cc-serif);
+  font-weight: 600;
+  color: var(--cc-ink);
+}
+
+html .advisor-dash-stat small,
+html .advisor-dash-stat p {
+  font-size: 13px;
+}
+
+html .advisor-dash-activity-item strong {
+  font-size: 14px;
+  color: var(--cc-ink);
+}
+
+html .advisor-dash-activity-item p {
+  font-size: 13px;
+  color: var(--cc-ink-2);
+}
+

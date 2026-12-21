@@ -1,0 +1,619 @@
+/* ==========================================
+   DASHBOARD ANALITIK DOSEN PA
+========================================== */
+
+.advisor-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  color: #102e5b;
+}
+
+.advisor-dash-hero {
+  min-height: 230px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #10366f, #2479e7);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.advisor-dash-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 130px;
+  top: -130px;
+  border-radius: 50%;
+  background: #ffffff12;
+}
+
+.advisor-dash-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.advisor-dash-role {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #c7ddff;
+}
+
+.advisor-dash-hero h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 12px 0 8px;
+  color: white;
+}
+
+.advisor-dash-hero p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e2edff;
+  margin: 0 0 14px;
+}
+
+.advisor-dash-badge {
+  display: inline-flex;
+  background: #ffffff28;
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.advisor-dash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.advisor-dash-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 10px;
+  background: #ffffff25;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.advisor-dash-links a:hover {
+  background: #ffffff40;
+}
+
+.advisor-dash-links a.active {
+  color: #12366d;
+  background: white;
+}
+
+.advisor-dash-hero-art {
+  min-width: 230px;
+  height: 175px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d8eaff;
+  opacity: .9;
+}
+
+.advisor-dash-hero-art svg:first-child {
+  width: 125px;
+  height: 125px;
+  padding: 18px;
+  border-radius: 25px;
+  background: #ffffff20;
+}
+
+.advisor-dash-hero-art svg:nth-child(2) {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  color: white;
+}
+
+.advisor-dash-hero-art svg:last-child {
+  position: absolute;
+  left: 10px;
+  bottom: 12px;
+  color: #54e1ad;
+}
+
+/* STATISTIK */
+
+.advisor-dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.advisor-dash-stat {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 20px 17px;
+  background: white;
+  border: 1px solid #dce7f7;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px #173d6b08;
+}
+
+.advisor-dash-stat>span {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.advisor-dash-stat>span.blue {
+  color: #2179ed;
+  background: #e5efff;
+}
+
+.advisor-dash-stat>span.purple {
+  color: #8858ef;
+  background: #f0eaff;
+}
+
+.advisor-dash-stat>span.green {
+  color: #0ca56d;
+  background: #e0f7ed;
+}
+
+.advisor-dash-stat>span.red {
+  color: #e23c50;
+  background: #ffe8ec;
+}
+
+.advisor-dash-stat small {
+  display: block;
+  color: #7186a1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.advisor-dash-stat strong {
+  display: block;
+  font-size: 31px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #12366b;
+  margin-top: 3px;
+}
+
+.advisor-dash-stat p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  color: #8194ae;
+}
+
+/* PANEL ANALISIS */
+
+.advisor-dash-analysis {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 17px;
+}
+
+.advisor-dash-panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid #dce7f7;
+  border-radius: 19px;
+  padding: 23px;
+  box-shadow: 0 4px 14px #173d6b08;
+}
+
+.advisor-dash-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.advisor-dash-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #12366b;
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.advisor-dash-panel-heading h2 svg {
+  color: #2179ed;
+  flex-shrink: 0;
+}
+
+.advisor-dash-panel-heading p {
+  font-size: 11px;
+  color: #8295ad;
+  margin: 7px 0 0;
+}
+
+/* DONUT */
+
+.advisor-dash-chart-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 30px 5px 20px;
+}
+
+.advisor-dash-donut {
+  width: 165px;
+  height: 165px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.advisor-dash-donut::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: white;
+}
+
+.advisor-dash-donut>div {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.advisor-dash-donut strong {
+  font-size: 29px;
+  font-weight: 800;
+  color: #12366b;
+}
+
+.advisor-dash-donut span {
+  font-size: 11px;
+  color: #7186a1;
+}
+
+.advisor-dash-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.advisor-dash-legend>div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.advisor-dash-legend i,
+.advisor-dash-chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.blue-dot {
+  background: #287cf0;
+}
+
+.orange-dot {
+  background: #ff9f2f;
+}
+
+.gray-dot {
+  background: #cbd5e5;
+}
+
+.advisor-dash-legend span {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  color: #7186a1;
+  gap: 4px;
+}
+
+.advisor-dash-legend b {
+  font-size: 15px;
+  color: #12366b;
+}
+
+.advisor-dash-average {
+  padding-top: 17px;
+  border-top: 1px solid #e8eef7;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  align-items: center;
+}
+
+.advisor-dash-average span {
+  font-size: 11px;
+  color: #7186a1;
+}
+
+.advisor-dash-average strong {
+  color: #2179ed;
+  font-size: 18px;
+}
+
+.advisor-dash-average>div {
+  grid-column: 1 / -1;
+  height: 7px;
+  background: #e8eef7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.advisor-dash-average>div i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #287cf0;
+}
+
+/* GRAFIK GARIS */
+
+.advisor-dash-chart-legend {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  margin: 25px 0 5px;
+}
+
+.advisor-dash-chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #7186a1;
+  font-size: 10px;
+}
+
+.advisor-dash-line-chart {
+  width: 100%;
+  overflow: hidden;
+}
+
+.advisor-dash-line-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.advisor-chart-gridline {
+  stroke: #e8eef7;
+  stroke-width: 1;
+}
+
+.advisor-chart-approved,
+.advisor-chart-pending {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.advisor-chart-approved {
+  stroke: #287cf0;
+}
+
+.advisor-chart-pending {
+  stroke: #ff9f2f;
+}
+
+.advisor-chart-approved-dot {
+  fill: #287cf0;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.advisor-chart-pending-dot {
+  fill: #ff9f2f;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.advisor-chart-label {
+  fill: #7186a1;
+  font-size: 11px;
+}
+
+/* AKTIVITAS */
+
+.advisor-dash-activity {
+  width: 100%;
+}
+
+.advisor-dash-activity .advisor-dash-panel-heading {
+  margin-bottom: 15px;
+}
+
+.advisor-dash-activity .advisor-dash-panel-heading a {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.advisor-dash-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.advisor-dash-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eaf0f7;
+}
+
+.advisor-dash-activity-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.advisor-dash-activity-item:hover strong {
+  color: #2179ed;
+}
+
+.advisor-dash-activity-item .activity-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.advisor-dash-activity-item .activity-icon.blue {
+  color: #2179ed;
+  background: #e5efff;
+}
+
+.advisor-dash-activity-item .activity-icon.green {
+  color: #0ca56d;
+  background: #e0f7ed;
+}
+
+.advisor-dash-activity-item .activity-icon.red {
+  color: #e23c50;
+  background: #ffe8ec;
+}
+
+.advisor-dash-activity-item>div {
+  min-width: 0;
+}
+
+.advisor-dash-activity-item strong {
+  display: block;
+  font-size: 12px;
+  color: #12366b;
+}
+
+.advisor-dash-activity-item small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #8b9bb1;
+}
+
+.advisor-dash-activity-item p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #526b8c;
+  overflow-wrap: anywhere;
+}
+
+.advisor-dash-empty {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  text-align: center;
+  color: #8194ae;
+}
+
+.advisor-dash-empty strong {
+  font-size: 13px;
+  color: #526b8c;
+}
+
+.advisor-dash-empty p {
+  margin: 0;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .advisor-dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advisor-dash-analysis {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .advisor-dash-hero {
+    padding: 23px;
+    min-height: auto;
+  }
+
+  .advisor-dash-hero h1 {
+    font-size: 22px;
+  }
+
+  .advisor-dash-hero-art {
+    display: none;
+  }
+
+  .advisor-dash-links {
+    flex-direction: column;
+  }
+
+  .advisor-dash-links a {
+    justify-content: center;
+  }
+
+  .advisor-dash-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .advisor-dash-stat {
+    padding: 16px;
+  }
+
+  .advisor-dash-panel {
+    padding: 17px;
+  }
+
+  .advisor-dash-chart-area {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .advisor-dash-legend {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+
+  .advisor-dash-legend>div {
+    gap: 6px;
+  }
+
+  .advisor-dash-panel-heading h2 {
+    font-size: 15px;
+  }
+}
+
