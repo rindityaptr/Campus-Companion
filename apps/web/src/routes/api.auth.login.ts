@@ -133,7 +133,7 @@ export const action = withApi(async ({ request }) => {
 		if (status === 403) {
 			return apiError(
 				403,
-				'Akun Anda sedang dinonaktifkan atau tidak dapat masuk. Hubungi Admin Prodi.',
+				'Akun Anda sedang dinonaktifkan atau tidak dapat masuk. Hubungi Admin.',
 			);
 		}
 

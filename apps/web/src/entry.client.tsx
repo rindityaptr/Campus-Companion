@@ -1,4 +1,4 @@
-import { type ReactNode, startTransition, StrictMode, useEffect } from 'react';
+import { type ReactNode, startTransition, useEffect } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { isRouteErrorResponse } from 'react-router';
 import { HydratedRouter } from 'react-router/dom';
@@ -44,9 +44,7 @@ startTransition(() => {
 	hydrateRoot(
 		document,
 		<ReportServerRouteErrors>
-			<StrictMode>
-				<HydratedRouter onError={onRouteError} />
-			</StrictMode>
+			<HydratedRouter onError={onRouteError} />
 		</ReportServerRouteErrors>,
 		{ onRecoverableError },
 	);
